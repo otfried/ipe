@@ -462,7 +462,10 @@ void Path::drawArrow(Painter & painter, Vector pos, Angle angle, Attribute shape
 	    Matrix m(s, 0, 0, s, 0, 0);
 	    painter.transform(m);
 	    painter.setSymStroke(Attribute(color));
+	    painter.setSymStrokeGradient(painter.strokeGradient(),
+					 painter.strokeGradientMatrix());
 	    painter.setSymFill(Attribute(color));
+	    painter.setSymGradient(painter.strokeGradient(), painter.strokeGradientMatrix());
 	    painter.setSymPen(Attribute(painter.pen()));
 	    symbol->iObject->draw(painter);
 	}
@@ -478,25 +481,28 @@ void Path::setShape(const Shape & shape) {
 
 void Path::draw(Painter & painter) const {
     painter.push();
+    // Establish the final coordinate system first: the gradient attributes
+    // set below snapshot painter.matrix() as the coordinate system their own
+    // coordinates are expressed in, so it must already be in its final state.
+    painter.pushMatrix();
+    painter.transform(matrix());
+    painter.untransform(transformations());
     if (iPathMode <= EStrokedAndFilled) {
+	painter.setStrokeGradient(iStrokeGradient);
 	painter.setStroke(iStroke);
 	painter.setDashStyle(iDashStyle);
 	painter.setPen(iPen);
 	painter.setLineCap(lineCap());
 	painter.setLineJoin(lineJoin());
-	painter.setStrokeGradient(iStrokeGradient);
     }
     if (iPathMode >= EStrokedAndFilled) {
+	painter.setGradient(iGradient);
 	painter.setFill(iFill);
 	painter.setFillRule(fillRule());
 	painter.setTiling(iTiling);
-	painter.setGradient(iGradient);
     }
     painter.setOpacity(iOpacity);
     painter.setStrokeOpacity(iStrokeOpacity);
-    painter.pushMatrix();
-    painter.transform(matrix());
-    painter.untransform(transformations());
     if (!iShape.isSegment() || iPathMode != EFilledOnly) {
 	painter.newPath();
 	iShape.draw(painter);
@@ -506,6 +512,7 @@ void Path::draw(Painter & painter) const {
 	// Draw arrows
 	if (iPathMode == EFilledOnly) {
 	    painter.setStroke(iFill);
+	    painter.setStrokeGradient(iGradient);
 	    painter.setPen(iPen);
 	    painter.setLineCap(lineCap());
 	    painter.setLineJoin(lineJoin());

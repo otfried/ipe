@@ -118,15 +118,17 @@ void PdfPainter::drawAttributes() {
 	sa.iLineJoin = s.iLineJoin;
 	iStream << s.iLineJoin - 1 << " j\n";
     }
-    int strokePat =
-	s.iStrokeGradient.isNormal() ? -1 : gradientPattern(s.iStrokeGradient);
+    int strokePat = s.iStrokeGradient.isNormal()
+			? -1
+			: gradientPattern(s.iStrokeGradient, s.iStrokeGradientMatrix);
     if (strokePat >= 0) {
 	iStream << "/Pattern CS /GP" << strokePat << " SCN\n";
     } else if (s.iStroke != sa.iStroke) {
 	sa.iStroke = s.iStroke;
 	drawColor(iStream, s.iStroke, "G", "RG");
     }
-    int fillPat = s.iGradient.isNormal() ? -1 : gradientPattern(s.iGradient);
+    int fillPat =
+	s.iGradient.isNormal() ? -1 : gradientPattern(s.iGradient, s.iGradientMatrix);
     if (fillPat >= 0) {
 	iStream << "/Pattern cs /GP" << fillPat << " scn\n";
     } else if (s.iFill != sa.iFill || !s.iTiling.isNormal()) {
@@ -151,10 +153,10 @@ static bool gradientHasAlpha(const Gradient * g) {
 
 // Shading patterns are positioned relative to the page (or form), not the CTM,
 // so every (gradient, matrix) combination needs its own pattern object.
-int PdfPainter::gradientPattern(Attribute grad) {
+int PdfPainter::gradientPattern(Attribute grad, const Matrix & m) {
     const Gradient * g = iCascade->findGradient(grad);
     if (!g) return -1;
-    GradientUse use{grad.index(), matrix() * g->iMatrix, gradientHasAlpha(g)};
+    GradientUse use{grad.index(), m * g->iMatrix, gradientHasAlpha(g)};
     for (int i = 0; i < size(iGradientUses); ++i) {
 	if (iGradientUses[i].gradient == use.gradient
 	    && iGradientUses[i].matrix == use.matrix)

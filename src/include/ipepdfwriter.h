@@ -81,7 +81,7 @@ protected:
 protected:
     void drawAttributes();
     void drawOpacity(bool withStroke);
-    int gradientPattern(Attribute grad);
+    int gradientPattern(Attribute grad, const Matrix & m);
 
 protected:
     Stream & iStream;

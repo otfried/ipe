@@ -339,6 +339,8 @@ function MODEL:properties_path(obj, m)
     local gradient = obj:get("gradient")
     m:add("tiling", "Tiling pattern: " .. tiling, tilingL, nil, tiling)
     m:add("gradient", "Gradient: " .. gradient, gradientL, nil, gradient)
+  end
+  if pm ~= "filled" then
     local strokeGradient = obj:get("strokegradient")
     m:add("strokegradient", "Stroke gradient: " .. strokeGradient, gradientL, nil, strokeGradient)
   end

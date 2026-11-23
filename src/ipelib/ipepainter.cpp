@@ -94,6 +94,8 @@ Painter::Painter(const Cascade * style) {
     state.iTiling = Attribute::NORMAL();
     state.iGradient = Attribute::NORMAL();
     state.iStrokeGradient = Attribute::NORMAL();
+    state.iSymGradient = Attribute::NORMAL();
+    state.iSymStrokeGradient = Attribute::NORMAL();
     iState.push_back(state);
     iMatrix.push_back(Matrix()); // identity
     iAttributeMap = nullptr;
@@ -287,22 +289,30 @@ void Painter::addClipPath() {
 //! Set stroke color, resolving symbolic color and "sym-x" colors
 void Painter::setStroke(Attribute color) {
     assert(!iInPath);
-    if (color == Attribute::SYM_STROKE())
+    if (color == Attribute::SYM_STROKE()) {
 	iState.back().iStroke = iState.back().iSymStroke;
-    else if (color == Attribute::SYM_FILL())
+	iState.back().iStrokeGradient = iState.back().iSymStrokeGradient;
+	iState.back().iStrokeGradientMatrix = iState.back().iSymStrokeGradientMatrix;
+    } else if (color == Attribute::SYM_FILL()) {
 	iState.back().iStroke = iState.back().iSymFill;
-    else
+	iState.back().iStrokeGradient = iState.back().iSymGradient;
+	iState.back().iStrokeGradientMatrix = iState.back().iSymGradientMatrix;
+    } else
 	iState.back().iStroke = lookup(EColor, color).color();
 }
 
 //! Set fill color, resolving symbolic color.
 void Painter::setFill(Attribute color) {
     assert(!iInPath);
-    if (color == Attribute::SYM_STROKE())
+    if (color == Attribute::SYM_STROKE()) {
 	iState.back().iFill = iState.back().iSymStroke;
-    else if (color == Attribute::SYM_FILL())
+	iState.back().iGradient = iState.back().iSymStrokeGradient;
+	iState.back().iGradientMatrix = iState.back().iSymStrokeGradientMatrix;
+    } else if (color == Attribute::SYM_FILL()) {
 	iState.back().iFill = iState.back().iSymFill;
-    else
+	iState.back().iGradient = iState.back().iSymGradient;
+	iState.back().iGradientMatrix = iState.back().iSymGradientMatrix;
+    } else
 	iState.back().iFill = lookup(EColor, color).color();
 }
 
@@ -378,17 +388,26 @@ void Painter::setTiling(Attribute tiling) {
 }
 
 //! Set gradient fill.
-/*! If \a grad is not \c normal, resets the tiling pattern. */
+/*! If \a grad is not \c normal, resets the tiling pattern.  The current
+  transformation matrix() is recorded as the coordinate system in which
+  \a grad's own coordinates are expressed (this may later be overridden
+  by setFill(), if it resolves a "sym-x" color with its own gradient). */
 void Painter::setGradient(Attribute grad) {
     assert(!iInPath);
     iState.back().iGradient = grad;
+    iState.back().iGradientMatrix = matrix();
     if (!grad.isNormal()) iState.back().iTiling = Attribute::NORMAL();
 }
 
 //! Set gradient stroke.
+/*! The current transformation matrix() is recorded as the coordinate
+  system in which \a grad's own coordinates are expressed (this may later
+  be overridden by setStroke(), if it resolves a "sym-x" color with its
+  own gradient). */
 void Painter::setStrokeGradient(Attribute grad) {
     assert(!iInPath);
     iState.back().iStrokeGradient = grad;
+    iState.back().iStrokeGradientMatrix = matrix();
 }
 
 //! Set symbol stroke color, resolving symbolic color.
@@ -420,6 +439,24 @@ void Painter::setSymPen(Attribute pen) {
 	iState.back().iSymPen = (++iState.rbegin())->iSymPen;
     else
 	iState.back().iSymPen = lookup(EPen, pen).number();
+}
+
+//! Set symbol gradient stroke.
+/*! \a m is the transformation mapping the coordinate system in which the
+  gradient's own coordinates are expressed to the current device space. */
+void Painter::setSymStrokeGradient(Attribute grad, const Matrix & m) {
+    assert(!iInPath);
+    iState.back().iSymStrokeGradient = grad;
+    iState.back().iSymStrokeGradientMatrix = m;
+}
+
+//! Set symbol gradient fill.
+/*! \a m is the transformation mapping the coordinate system in which the
+  gradient's own coordinates are expressed to the current device space. */
+void Painter::setSymGradient(Attribute grad, const Matrix & m) {
+    assert(!iInPath);
+    iState.back().iSymGradient = grad;
+    iState.back().iSymGradientMatrix = m;
 }
 
 //! Set full graphics state at once.

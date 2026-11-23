@@ -395,7 +395,8 @@ void CairoPainter::doDrawArc(const Arc & arc) {
     cairo_restore(iCairo);
 }
 
-void CairoPainter::setGradientPattern(const Gradient * g, double opacity) {
+void CairoPainter::setGradientPattern(const Gradient * g, double opacity,
+				      const Matrix & ctm) {
     cairo_pattern_t * p;
     if (g->iType == Gradient::ERadial)
 	p = cairo_pattern_create_radial(g->iV[0].x, g->iV[0].y, g->iRadius[0], g->iV[1].x,
@@ -411,7 +412,7 @@ void CairoPainter::setGradientPattern(const Gradient * g, double opacity) {
 	    stop.color.iBlue.toDouble(), opacity * stop.opacity);
     }
 
-    const Matrix & m0 = (matrix() * g->iMatrix).inverse();
+    const Matrix & m0 = (ctm * g->iMatrix).inverse();
     cairo_matrix_t m;
     cairoMatrix(m, m0);
     cairo_pattern_set_matrix(p, &m);
@@ -447,7 +448,7 @@ void CairoPainter::doDrawPath(TPathMode mode) {
 		cairo_fill(iCairo);
 
 	} else if (t == nullptr) {
-	    setGradientPattern(g, opacity().toDouble());
+	    setGradientPattern(g, opacity().toDouble(), gradientMatrix());
 	    if (mode == EStrokedAndFilled)
 		cairo_fill_preserve(iCairo);
 	    else
@@ -532,7 +533,7 @@ void CairoPainter::doDrawPath(TPathMode mode) {
 		strokeColor.iBlue.toDouble(), strokeOpacity().toDouble());
 	    cairo_stroke(iCairo);
 	} else {
-	    setGradientPattern(g, strokeOpacity().toDouble());
+	    setGradientPattern(g, strokeOpacity().toDouble(), strokeGradientMatrix());
 	    cairo_stroke(iCairo);
 	    // release pattern
 	    cairo_set_source_rgb(iCairo, 0.0, 0.0, 0.0);

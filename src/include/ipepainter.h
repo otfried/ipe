@@ -60,6 +60,19 @@ public:
 	Attribute iTiling;
 	Attribute iGradient;
 	Attribute iStrokeGradient;
+	Attribute iSymGradient;
+	Attribute iSymStrokeGradient;
+	// The transformation mapping the coordinate system in which the
+	// gradient's own coordinates (iV, iMatrix) are expressed to the
+	// current device space.  This is *not* necessarily the current
+	// transformation matrix(): when a gradient is inherited by an
+	// arrowhead symbol, the symbol is drawn in its own local coordinate
+	// system, but the gradient must still be positioned as it was for
+	// the path it was taken from.
+	Matrix iGradientMatrix;
+	Matrix iStrokeGradientMatrix;
+	Matrix iSymGradientMatrix;
+	Matrix iSymStrokeGradientMatrix;
     };
 
 public:
@@ -110,6 +123,8 @@ public:
     void setTiling(Attribute til);
     void setGradient(Attribute grad);
     void setStrokeGradient(Attribute grad);
+    void setSymGradient(Attribute grad, const Matrix & m);
+    void setSymStrokeGradient(Attribute grad, const Matrix & m);
 
     //! Return style sheet cascade.
     inline const Cascade * cascade() const { return iCascade; }
@@ -146,6 +161,12 @@ public:
     inline Attribute gradient() const { return iState.back().iGradient; }
     //! Return current gradient stroke.
     inline Attribute strokeGradient() const { return iState.back().iStrokeGradient; }
+    //! Return the coordinate system in which the current gradient fill is expressed.
+    inline const Matrix & gradientMatrix() const { return iState.back().iGradientMatrix; }
+    //! Return the coordinate system in which the current gradient stroke is expressed.
+    inline const Matrix & strokeGradientMatrix() const {
+	return iState.back().iStrokeGradientMatrix;
+    }
 
     //! Return full current graphics state.
     inline const State & state() const { return iState.back(); }

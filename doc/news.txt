@@ -11,9 +11,12 @@ Ipe 7.3.2 (unreleased)
  * Fix crashes happening for text objects inside groups and symbols
    (bugs #638 and #639).
 
+ * Stroke gradient can now actually be set on stroked paths, and
+   arrows are rendered with the stroke gradient as well (bug #630).
+
 ----------------------------------------------------------------------
 
-Ipe 7.3.1
+Ipe 7.3.1 (2026-11-28)
 
  * Ipe Web Edition.
 
