@@ -65,6 +65,13 @@ select the path objects you wish to join, and call *Join paths*
 in the *Edit* menu.  You can also join several open path objects
 into a single closed path this way.
 
+If a path object consists of a single open subpath, you can add
+further segments to it directly: select *Continue drawing* from its
+context menu to reopen the line drawing tool at the final vertex of
+the subpath.  Draw additional segments, splines, or arcs as usual, and
+finish as you would when creating a new path.  Press :kbd:`Esc` (or
+delete all the new vertices) to cancel and leave the object unchanged.
+
 .. index:: circles
 .. index:: arcs, circular
 .. index:: circular arcs

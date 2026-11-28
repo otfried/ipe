@@ -100,7 +100,11 @@ LINESTOOL = {}
 LINESTOOL.__index = LINESTOOL
 
 -- mode is one of "lines", "polygons", "splines"
-function LINESTOOL:new(model, mode)
+-- continuation, if given, is a table { prim=.., obj=.. } identifying an
+-- existing selected path object (with a single open subpath) whose drawing
+-- is to be continued: the tool starts at its final vertex, and on
+-- completion the object is replaced rather than a new object being created
+function LINESTOOL:new(model, mode, continuation)
   local tool = {}
   setmetatable(tool, LINESTOOL)
   tool.model = model
@@ -113,8 +117,19 @@ function LINESTOOL:new(model, mode)
   end
   tool.tension = model.attributes.tension
   local v = model.ui:pos()
-  tool.v = { v, v }
-  model.ui:setAutoOrigin(v)
+  if continuation then
+    tool.continuation = continuation
+    local shape = continuation.obj:shape()
+    transformShape(continuation.obj:matrix(), shape)
+    tool.prefix = shape[1]
+    local lastSeg = tool.prefix[#tool.prefix]
+    local anchor = lastSeg[#lastSeg]
+    tool.v = { anchor, v }
+    model.ui:setAutoOrigin(anchor)
+  else
+    tool.v = { v, v }
+    model.ui:setAutoOrigin(v)
+  end
   if mode == "splines" then
     tool.t = { VERTEX, SPLINE }
   else
@@ -175,6 +190,11 @@ end
 
 function LINESTOOL:compute()
   self.shape = { type="curve", closed=(self.mode == "polygons") }
+  if self.prefix then
+    for _, seg in ipairs(self.prefix) do
+      self.shape[#self.shape + 1] = seg
+    end
+  end
   local i = 2
   while i <= #self.v do
     -- invariant: t[i-1] == VERTEX
@@ -225,13 +245,17 @@ function LINESTOOL:mouseButton(button, modifiers, press)
     if self:last() == SPLINE then self.t[#self.t] = VERTEX end
     self:compute()
     self.model.ui:finishTool()
-    local obj = ipe.Path(self.model.attributes, { self.shape }, true)
-    -- if it is just a point, force line cap to round
-    if #self.shape == 1 and self.shape[1].type == "segment" and
-      self.shape[1][1] == self.shape[1][2] then
-      obj:set("linecap", "round")
+    if self.continuation then
+      self:finishContinuation()
+    else
+      local obj = ipe.Path(self.model.attributes, { self.shape }, true)
+      -- if it is just a point, force line cap to round
+      if #self.shape == 1 and self.shape[1].type == "segment" and
+	self.shape[1][1] == self.shape[1][2] then
+	obj:set("linecap", "round")
+      end
+      self.model:creation("create path", obj)
     end
-    self.model:creation("create path", obj)
     return
   end
   self.v[#self.v + 1] = v
@@ -322,6 +346,41 @@ function LINESTOOL:key(text, modifiers)
   else
     return false
   end
+end
+
+-- replace the original object whose drawing is being continued
+function LINESTOOL:finishContinuation()
+  local c = self.continuation
+  local t = { label = "continue drawing",
+	      pno = self.model.pno,
+	      vno = self.model.vno,
+	      primary = c.prim,
+	      original = c.obj:clone(),
+	      final = c.obj:clone(),
+	    }
+  t.final:setShape({ self.shape })
+  t.final:setMatrix(ipe.Matrix()) -- shape is already in absolute coordinates
+  t.undo = function (t, doc)
+	     doc[t.pno]:replace(t.primary, t.original)
+	   end
+  t.redo = function (t, doc)
+	     doc[t.pno]:replace(t.primary, t.final)
+	   end
+  self.model:register(t)
+end
+
+function MODEL:action_continue_drawing()
+  local p = self:page()
+  local prim = p:primarySelection()
+  if not prim then self.ui:explain("no selection") return end
+  local obj = p[prim]
+  local shape = obj:shape()
+  if obj:type() ~= "path" or #shape ~= 1 or shape[1].type ~= "curve"
+    or shape[1].closed then
+    self.ui:explain("selected object is not a single open path")
+    return
+  end
+  LINESTOOL:new(self, "lines", { prim = prim, obj = obj:clone() })
 end
 
 ----------------------------------------------------------------------

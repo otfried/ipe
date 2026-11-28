@@ -351,6 +351,9 @@ function MODEL:properties_path(obj, m)
   m:add("action_apply_properties", "Apply properties")
   m:add("action_edit_as_xml", "Edit as XML")
   m:add("action_edit", "Edit path")
+  if #shape == 1 and shape[1].type == "curve" and not shape[1].closed then
+    m:add("action_continue_drawing", "Continue drawing")
+  end
 end
 
 function MODEL:properties_text(obj, m)
