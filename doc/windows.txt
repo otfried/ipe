@@ -16,7 +16,7 @@ https://otfried.github.io/ipe/.
 
 --------------------------------------------------------------------
 
-This is a binary distribution for Windows 7 or higher.
+This is a binary distribution for Windows Vista or higher.
 
 The original sources used to compile this package can be found on the
 Ipe homepage (see below).

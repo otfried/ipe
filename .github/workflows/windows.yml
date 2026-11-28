@@ -27,17 +27,31 @@ jobs:
           make app
           make dependencies
           make -C ipe strip
-      - name: Build final zip
+      - name: Build final zips
         run: |
           VERSION=`grep -E -o "^IPEVERS.*$" src/config.mak | grep -E -o "[0-9.]+"`
           echo "Ipe version is $VERSION"
           rm -fr mingw64/obj
           mv -i mingw64 ipe-$VERSION
           zip -r ipe-$VERSION-win64.zip ipe-$VERSION
+          mkdir ipepresenter-$VERSION
+          cp doc/ipepresenter.txt ipepresenter-$VERSION/readme.txt
+          cp ipe-$VERSION/news.txt ipepresenter-$VERSION
+          cp ipe-$VERSION/gpl.txt ipepresenter-$VERSION
+          mkdir ipepresenter-$VERSION/bin
+          for f in ipecairo.dll ipe.dll ipecanvas.dll ipepresenter.exe \
+            libfreetype-6.dll zlib1.dll libcairo-2.dll \
+            libpixman-1-0.dll libpng16-16.dll \
+            libstdc++-6.dll libgcc_s_seh-1.dll libssp-0.dll; do
+            cp ipe-$VERSION/bin/$f ipepresenter-$VERSION/bin
+          done
+          zip -r ipepresenter-$VERSION-win64.zip ipepresenter-$VERSION
       - name: Upload result
         uses: actions/upload-artifact@v4
         with:
           name: ipe-windows
-          path: ipe-*-win64.zip
+          path: |
+            ipe-*-win64.zip
+            ipepresenter-*-win64.zip
           retention-days: 2
       - run: 'echo "Status ${{ job.status }}"'
