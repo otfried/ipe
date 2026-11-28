@@ -36,7 +36,6 @@ on your path!
 
 --------------------------------------------------------------------
 
-    This file is part of the extensible drawing editor Ipe.
     Copyright (c) 1993-2026 Otfried Cheong
 
     Ipe is free software; you can redistribute it and/or modify it
