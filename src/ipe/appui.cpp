@@ -138,12 +138,14 @@ void AppUiBase::buildMenus() {
     addItem(EFileMenu, "New", "new");
     addItem(EFileMenu, "Open", "open");
     addItem(EFileMenu, "Save", "save");
-    addItem(EFileMenu, "Show page as presentation", "export_reveal_page");
-    addItem(EFileMenu, "Show as presentation", "export_reveal");
+    addItem(EFileMenu, "Save as", "save_as");
 #ifdef IPEUI_JS
     addItem(EFileMenu, "Download", "download");
 #endif
-    addItem(EFileMenu, "Save as", "save_as");
+    addItem(EFileMenu);
+    addItem(EFileMenu, "Save as presentation", "save_reveal");
+    addItem(EFileMenu, "Show page as presentation", "export_reveal_page");
+    addItem(EFileMenu, "Show as presentation", "export_reveal");
     addItem(EFileMenu);
 #ifdef IPEUI_JS
     addItem(EFileMenu, "Manage files", "manage_files");

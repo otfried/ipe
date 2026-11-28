@@ -937,15 +937,6 @@ end
 
 function MODEL:export_reveal(fromPage, toPage)
   local fname = ipe.folder("latex", "presentation.html")
-  if config.platform == "web" then
-    if self.file_name and (self.file_name:sub(-4) == ".ipe" or
-			   self.file_name:sub(-4) == ".pdf") then
-      fname = self.file_name:sub(1, -5) .. ".html"
-    end
-    if fname:sub(1, 20) == "/home/ipe/documents/" then
-      fname = "/home/ipe/presentations/" .. fname:sub(21)
-    end
-  end
   local f = ipe.openFile(prefs.html_template, "r")
   htmlTemplate = f:read("*all")
   f:close()
@@ -970,6 +961,41 @@ end
 
 function MODEL:action_export_reveal_page()
   self:export_reveal(self.pno, self.pno)
+end
+
+function MODEL:action_save_reveal()
+  if not self.file_name then
+    self:warning("Save as presentation failed", "Document does not have a filename")
+    return
+  end
+  if self.file_name:sub(-4) == ".ipe" or self.file_name:sub(-4) == ".pdf" then
+    fname = self.file_name:sub(1, -5) .. ".html"
+  else
+    fname = self.file_name .. ".html"
+  end
+  if config.platform == "web" and fname:sub(1, 20) == "/home/ipe/documents/" then
+    fname = "/home/ipe/presentations/" .. fname:sub(21)
+  end
+  if ipe.fileExists(fname) then
+    local b = messageBox(self.ui:win(), "question",
+			 "File already exists!",
+			 "Do you wish to overwrite '" .. fname .. "' ?",
+			 "okcancel")
+    if b ~= 1 then
+      self.ui:explain("No presentation saved")
+      return
+    end
+  end
+  local f = ipe.openFile(prefs.html_template, "r")
+  htmlTemplate = f:read("*all")
+  f:close()
+  local result = self.ui:createPresentation(self.doc, fname, htmlTemplate, 1, #self.doc)
+  print("Created presentation: ", result, fname)
+  if result then
+    self.ui:explain("Presentation '" .. fname .. "' saved")
+  else
+    self:warning("Could not create presentation")
+  end
 end
 
 function MODEL:action_export_pptx()

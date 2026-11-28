@@ -321,8 +321,8 @@ static void markupLog(HWND h, const std::string & text) {
 // The sorter element: a list view in icon view mode.  The user can select
 // items and, unless the sorter is readonly, delete them, mark them, and move
 // them (by dragging them, or by cutting them and inserting them somewhere
-// else using a context menu).  The checkboxes (state images) of the list view are only displayed:
-// the user cannot change them directly.
+// else using a context menu).  The checkboxes (state images) of the list view are only
+// displayed: the user cannot change them directly.
 
 // state images: 0 means no checkbox, 1 is unchecked, 2 is checked
 static int sorterStateImage(HWND lv, int i) {
@@ -620,8 +620,7 @@ void PDialog::sorterEndDrag(bool drop) {
     // mouse), so tell it, at a point outside of its client area, or it would
     // not start another drag.
     SendMessage(lv, WM_LBUTTONUP, 0, MAKELPARAM(0xffff, 0xffff));
-    if (drop && row >= 0)
-	sorterMoveSelected(lv, row + (after ? 1 : 0));
+    if (drop && row >= 0) sorterMoveSelected(lv, row + (after ? 1 : 0));
     RedrawWindow(lv, nullptr, nullptr, RDW_INVALIDATE | RDW_ERASE | RDW_UPDATENOW);
 }
 
@@ -639,7 +638,8 @@ static void sorterLayout(HWND lv, POINT base) {
     int cols = std::max(1, int((client.right - client.left) / sx));
     int n = ListView_GetItemCount(lv);
     for (int i = 0; i < n; ++i)
-	ListView_SetItemPosition32(lv, i, base.x + (i % cols) * sx, base.y + (i / cols) * sy);
+	ListView_SetItemPosition32(lv, i, base.x + (i % cols) * sx,
+				   base.y + (i / cols) * sy);
     SetWindowLongPtr(lv, GWL_STYLE, style);
 }
 
