@@ -104,7 +104,7 @@ dependencies:
 	$(INSTALL_PROGRAMS) $(IPEDEPS)/lib/libpixman-1.0.dylib $(buildlib)
 	$(INSTALL_PROGRAMS) $(IPEDEPS)/lib/libfreetype.6.dylib $(buildlib)
 	$(INSTALL_PROGRAMS) $(IPEDEPS)/lib/libcairo.2.dylib $(buildlib)
-	$(INSTALL_PROGRAMS) $(IPEDEPS)/lib/liblua54.dylib $(buildlib)
+	$(INSTALL_PROGRAMS) $(IPEDEPS)/lib/liblua55.dylib $(buildlib)
 	mkdir -p $(BUNDLEDIR)/Headers
 	$(INSTALL_FILES) ../include/*.h $(BUNDLEDIR)/Headers
 
