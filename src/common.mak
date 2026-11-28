@@ -5,10 +5,7 @@
 #
 # --------------------------------------------------------------------
 # Are we compiling for Windows?  For Mac OS X? For webasm?
-ifdef COMSPEC
-  WIN32	=  1
-  IPEUI = WIN32
-else ifdef IPECROSS
+ifdef IPECROSS
   WIN32 = 1
   IPEUI = WIN32
 else ifdef IPEWASM
@@ -162,21 +159,13 @@ ifdef WIN32
   check_lua      = luac -p
 
   CXXFLAGS	 += -g -O2
-ifdef IPECROSS
-  # --------------- Cross compiling with Mingw-w64 ---------------
+  # --------------- Compiling with Mingw-w64 ---------------
   # http://mingw-w64.sourceforge.net/
   CXX           = $(IPECROSS)-w64-mingw32-g++
   CC            = $(IPECROSS)-w64-mingw32-gcc
   STRIP         = $(IPECROSS)-w64-mingw32-strip
   WINDRES	= $(IPECROSS)-w64-mingw32-windres
   IPEDEPS	?= /sw/mingwlibs-$(IPECROSS)
-else
-  # --------------- Compiling with Mingw-w64 under Windows ---------------
-  WINDRES	= windres.exe
-  CXXFLAGS	+= -g -O2
-  STRIP         = strip
-  IPEDEPS	?= /mingwlibs
-endif
   ZLIB_CFLAGS   := -I$(IPEDEPS)/include
   ZLIB_LIBS     := -L$(IPEDEPS)/lib -lz
   FREETYPE_CFLAGS := -I$(IPEDEPS)/include/freetype2 \

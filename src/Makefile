@@ -28,7 +28,8 @@ ICONSET = ../artwork/ipe.iconset
 ifdef IPECROSS
 IPEICNS = ../build/ipe.ico
 else
-ifdef IPEUI_COCOA
+UNAME = $(shell uname)
+ifeq "$(UNAME)" "Darwin"
 IPEICNS = ../build/ipe.icns
 else
 IPEICNS =
