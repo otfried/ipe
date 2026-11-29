@@ -1,0 +1,19 @@
+{
+  "hosting": {
+    "public": "dist",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+	"run": {
+          "serviceId": "ipe-web",
+          "region": "europe-west3"
+        }
+      }
+    ]
+  }
+}
