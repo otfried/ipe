@@ -2,7 +2,7 @@
 
 > Ipe is an extensible drawing editor with a Lua scripting interface. This documentation explains how to write Ipe scripts and ipelets (extensions of the editor) in Lua, with complete examples and a reference for all Lua functions.
 
-(Ipe 7.3.1, generated 2026-11-28 from commit 0017839a2878)
+(Ipe 7.3.1, generated 2026-11-29 from commit 8c954c0f31b5)
 
 ## Lua API reference
 

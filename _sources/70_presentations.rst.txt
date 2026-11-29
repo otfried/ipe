@@ -139,7 +139,7 @@ view to the second.
 
 For path objects, the animation will completely "morph" the object
 from the first view into the second.  A triangle can smoothly turn
-into rectangle or even a circle, colors blend, opacity changes, line
+into a rectangle or even a circle, colors blend, opacity changes, line
 width grows or shrinks.
 
 For all other objects, such as groups, text, images, or references,
@@ -167,7 +167,7 @@ animation has priority.
 
 So you can have an object with name `myobject` in several consecutive
 views.  In transitions without a guide path it will morph or
-transform, in transitions with guide path it will follow the guide
+transform, in transitions with a guide path it will follow the guide
 path.
 
 The guide path rotation is always around the center of the bounding
@@ -232,6 +232,9 @@ be visible in any view of the page), then the page is not included in
 the presentation.  So while Ipe will show the page normally, viewing
 the document with a PDF reader (including IpePresenter) or as a
 HTML/JS presentation will not show that page.
+
+More interesting skipping of pages is possible using document
+variants, see above.
 
 
 Tricks with views
