@@ -18,12 +18,12 @@ LIBS += -L$(buildlib) -lipe -lipecairo $(CAIRO_LIBS) $(FREETYPE_LIBS)
 
 # for use in ipejs.html, embed an Ipe document:
 # (use -sSINGLE_FILE=1 to save wasm as base64 inside the js file)
-LDFLAGS += -sSINGLE_FILE=1 --embed-file test.ipe
+LDFLAGS += -sSINGLE_FILE=1 --embed-file demo.ipe
 # fur use in ipecanvas.html, also add libipecanvas:
 LIBS += -lipecanvas
 LIBS += $(FREETYPE_LIBS) $(CAIRO_LIBS) $(PNG_LIBS) $(JPEG_LIBS) $(GSL_LIBS) $(SPIRO_LIBS)
 # for use in ipelatex.html, also need file system and faked Latex run output:
-LDFLAGS += -sEXPORTED_RUNTIME_METHODS=FS --embed-file ipetemp.pdf
+LDFLAGS += -sEXPORTED_RUNTIME_METHODS=FS
 
 all: $(TARGET)
 

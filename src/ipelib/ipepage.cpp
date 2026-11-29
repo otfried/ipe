@@ -35,6 +35,8 @@
 #include "ipereference.h"
 #include "ipeutils.h"
 
+#include <iterator>
+
 using namespace ipe;
 
 // --------------------------------------------------------------------

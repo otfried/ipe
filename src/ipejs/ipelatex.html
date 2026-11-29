@@ -1,8 +1,8 @@
 <!doctype html>
 <!-- 
  test latex output in a webbrowser
- to run it, embed 'test.ipe' and 'ipetemp.pdf' using
- LDFLAGS += --embed-file test.ipe ipetemp.pdf
+ to run it, embed 'demo.ipe' and 'ipetemp.pdf' using
+ LDFLAGS += --embed-file demo.ipe ipetemp.pdf
 -->
 <html>
   <script type="module">
@@ -12,7 +12,7 @@ initIpe().then(async (ipe) => {
   console.log("Ipe bindings loaded");
   ipe.FS.mkdir("/tmp/latexrun");
   ipe.Platform.initLib(["HOME=/home/ipe", "IPEJSLATEX=1", "IPEDEBUG=1"]);
-  const doc = new ipe.loadWithErrorReport("test.ipe");
+  const doc = new ipe.loadWithErrorReport("demo.ipe");
   console.log(`Doc has ${doc.countPages} pages`);
   const p = doc.page(0);
   console.log(`The first page has ${p.count} objects`);

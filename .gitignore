@@ -26,3 +26,5 @@ out/
 
 /src/**/*.ipe
 /src/**/*.pdf
+
+!/src/ipejs/demo.ipe

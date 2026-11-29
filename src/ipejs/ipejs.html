@@ -2,8 +2,8 @@
 <!-- 
  a basic test of the js bindings to ipelib 
 
- to run it, embed 'test.ipe' using
- LDFLAGS += --embed-file test.ipe
+ to run it, embed 'demo.ipe' using
+ LDFLAGS += --embed-file demo.ipe
 -->
 <html>
   <script type="module">
@@ -19,7 +19,7 @@ initIpe().then((ipe) => {
   const doc1 = new ipe.Document();
   console.log("Document: ", doc1);
   console.log("has pages: ", doc1.countPages);
-  const doc2 = new ipe.loadWithErrorReport("test.ipe");
+  const doc2 = new ipe.loadWithErrorReport("demo.ipe");
   console.log("Document: ", doc2);
   console.log("has pages: ", doc2.countPages);
   const p = doc2.page(0);

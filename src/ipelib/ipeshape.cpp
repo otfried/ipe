@@ -31,6 +31,8 @@
 #include "ipeshape.h"
 #include "ipepainter.h"
 
+#include <iterator>
+
 using namespace ipe;
 
 // --------------------------------------------------------------------

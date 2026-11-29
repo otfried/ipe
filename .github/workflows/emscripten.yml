@@ -10,20 +10,50 @@ jobs:
     steps:
       - name: Check out repository code
         uses: actions/checkout@v4
+
       - name: Setup emsdk
         uses: emscripten-core/setup-emsdk@v14
         with:
           version: latest
           actions-cache-folder: 'emsdk-cache'
+
       - name: Verify emsdk
         run: emcc -v
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install lua5.5
+
       - name: Download dependencies
         run: |
           wget https://github.com/otfried/emscripten-ipe/releases/download/2026.11.29/emscripten.tar.gz
           tar xzf emscripten.tar.gz
+
       - name: Compile
         run: |
           export IPEDEPS=`pwd`/emscripten
           cd src
           make -j
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: src/ipe-web/pnpm-lock.yaml
+
+      - name: Install web dependencies
+        working-directory: src/ipe-web
+        run: pnpm install --frozen-lockfile --prod=false
+
+      - name: Build web edition
+        working-directory: src/ipe-web
+        run: pnpm build
+
       - run: 'echo "Status ${{ job.status }}"'

@@ -2,8 +2,8 @@
 <!-- 
  test ipecanvas_js in a webbrowser
 
- to run it, embed 'test.ipe' using
- LDFLAGS += --embed-file test.ipe
+ to run it, embed 'demo.ipe' using
+ LDFLAGS += --embed-file demo.ipe
 -->
 <html>
   <script type="module">
@@ -12,7 +12,7 @@ import initIpe from './ipejs.js';
 initIpe().then((ipe) => {
   console.log("Ipe bindings loaded");
   ipe.Platform.initLib(["HOME=/home/ipe", "IPEJSLATEX=1", "IPEDEBUG=1"]);
-  const doc = new ipe.loadWithErrorReport("test.ipe");
+  const doc = new ipe.loadWithErrorReport("demo.ipe");
   console.log(`Doc has ${doc.countPages} pages`);
   const p = doc.page(0);
   console.log(`The first page has ${p.count} objects`);
