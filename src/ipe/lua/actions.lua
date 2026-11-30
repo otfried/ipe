@@ -1971,7 +1971,7 @@ end
 
 function MODEL:action_paste_page()
   local format, data = self:clipboard(false)
-  if data:sub(1,9) ~= "<ipepage>" then
+  if format ~= "text" or not data or data:sub(1,9) ~= "<ipepage>" then
     self:warning("No Ipe page to paste")
     return
   end

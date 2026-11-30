@@ -197,12 +197,7 @@ end
 function MODEL:clipboard(allowBitmap)
   if config.toolkit == "htmljs" or config.toolkit == "gtk" then
     self.ui:getClipboardAsync(allowBitmap, coroutine.running())
-    local format, value = coroutine.yield()
-    if format == "text" then return value end
-    if format == "path" then
-      return self:readImage(value)
-    end
-    return nil
+    return coroutine.yield()
   else
     return self.ui:getClipboard(allowBitmap)
   end
