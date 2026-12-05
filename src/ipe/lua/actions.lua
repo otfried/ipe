@@ -1862,9 +1862,9 @@ function MODEL:action_edit_view()
   -- d:set("combo", indexOf(effect0, list))
   if not d:execute() then return end
   local name1 = d:get("name")
-  local effect1 = list[d:get("combo")]
+  -- local effect1 = list[d:get("combo")]
   local map1 = parse_attribute_map(d:get("map"))
-  local tfm1 = parse_layer_matrices(d:get("tfm"))
+  -- local tfm1 = parse_layer_matrices(d:get("tfm"))
   local t = { label="modify view " .. self.vno,
 	      pno = self.pno,
 	      vno = self.vno,
