@@ -652,12 +652,18 @@ void CairoPainter::clearArgs() {
 }
 
 const PdfDict * CairoPainter::findResource(String kind, String name) {
+    const PdfResourceBase * resources = iFonts->resources();
+    // A Text object's cached XForm (or a Symbol's own form) may refer to a
+    // PDF resource that was created by running Latex on a different
+    // Document (e.g. a style sheet symbol cloned into a throwaway preview
+    // document for a symbol palette), so this painter's own document may
+    // have no resources at all.
+    if (!resources) return nullptr;
     if (iResourceStack.size() > 0) {
-	const PdfDict * res =
-	    iFonts->resources()->findResource(iResourceStack.back(), kind, name);
+	const PdfDict * res = resources->findResource(iResourceStack.back(), kind, name);
 	if (res) return res;
     }
-    return iFonts->resources()->findResource(kind, name);
+    return resources->findResource(kind, name);
 }
 
 void CairoPainter::execute(const PdfDict * xform, const PdfDict * resources,

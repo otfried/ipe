@@ -8,6 +8,9 @@ Ipe 7.3.2 (unreleased)
 
  * Fix auto_export (bug #640).
 
+ * Fix crashes happening for text objects inside groups and symbols
+   (bugs #638 and #639).
+
 ----------------------------------------------------------------------
 
 Ipe 7.3.1

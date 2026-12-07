@@ -496,6 +496,13 @@ void Text::quadrilateral(const Matrix & m, Vector v[4]) const {
 
 //! Update the PDF code for this object.
 void Text::setXForm(XForm * xform) const {
+    // A Group may share the same Text instance between several places in the
+    // document (its clone() is a constant-time, shallow copy-on-write copy),
+    // so Latex::updateTextObjects may call setXForm twice on the very same
+    // object with the very same (already current) XForm.  Without this
+    // check, the refcount bookkeeping below would decrement iXForm's count
+    // for a reference it never separately held, deleting it prematurely.
+    if (iXForm == xform) return;
     if (iXForm && --iXForm->iRefCount == 0) delete iXForm;
     iXForm = xform;
     if (iXForm) {
