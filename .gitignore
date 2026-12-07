@@ -15,6 +15,7 @@ out/
 /src/ipe-web/src/gitversion.ts
 /src/ipe-web/src/ipe/ipe.js
 /src/ipe-web/src/ipe/ipe.wasm
+/src/ipe-web/.firebase/
 
 /src/ipe-electron/src/renderer/index.html
 /src/ipe-electron/src/renderer/src/gitversion.ts
@@ -26,5 +27,6 @@ out/
 
 /src/**/*.ipe
 /src/**/*.pdf
+/src/**/*.images
 
 !/src/ipejs/demo.ipe
