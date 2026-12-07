@@ -817,7 +817,7 @@ function MODEL:auto_export(fname)
     for _, format  in ipairs(prefs.auto_export) do
       local ename = fname:sub(1,-4) .. format
       if format == "pdf" then
-	if not self.doc:save(ename, "pdf", { export=true }) then
+	if not self.doc:save(ename, "pdf", { export=true }, self:imageFolder()) then
 	  self:warning("Auto-exporting failed",
 		       "I could not export in PDF format to file '" .. ename .. "'.")
 	end

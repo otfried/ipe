@@ -1,9 +1,12 @@
 ----------------------------------------------------------------------
 
-Unreleased
+Ipe 7.3.2 (unreleased)
 
  * Fix pasting pages and copied objects on macOS, GTK, and the Web Edition.
-   Pasting a page without Ipe page data now shows a warning.
+   Pasting a page without Ipe page data now shows a warning. Thanks
+   Dmitriy! (bug #633)
+
+ * Fix auto_export (bug #640).
 
 ----------------------------------------------------------------------
 
