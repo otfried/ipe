@@ -301,7 +301,7 @@ MAKE_DEPEND = \
 	mkdir -p $(OBJDIR); \
 	echo "" > $@; \
 	for f in $(all_sources); do \
-	$(CXX) -std=c++23 -MM -MT $(OBJDIR)/$${f%%.cpp}.o $(CPPFLAGS) $$f >> $@; done
+	$(CXX) -MM -MT $(OBJDIR)/$${f%%.cpp}.o $(CPPFLAGS) $(CXXFLAGS) $$f >> $@; done
 
 # The rules
 
