@@ -606,13 +606,15 @@ function MODEL:layeraction_rename(layer)
 	      final=name,
 	    }
   t.undo = function (t, doc)
-	     doc[t.pno]:renameLayer(t.final, t.original)
+	     local p = doc[t.pno]
+	     p:renameLayer(t.final, t.original)
 	     for i = 1,p:countViews() do
 	       if p:active(i) == t.final then p:setActive(i, t.original) end
 	     end
 	   end
   t.redo = function (t, doc)
-	     doc[t.pno]:renameLayer(t.original, t.final)
+	     local p = doc[t.pno]
+	     p:renameLayer(t.original, t.final)
 	     for i = 1,p:countViews() do
 	       if p:active(i) == t.original then p:setActive(i, t.final) end
 	     end

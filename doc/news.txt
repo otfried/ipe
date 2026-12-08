@@ -14,6 +14,8 @@ Ipe 7.3.2 (unreleased)
  * Stroke gradient can now actually be set on stroked paths, and
    arrows are rendered with the stroke gradient as well (bug #630).
 
+ * Fix crash when undoing "rename layer" (bug #641).
+
 ----------------------------------------------------------------------
 
 Ipe 7.3.1 (2026-11-28)
