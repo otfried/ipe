@@ -465,7 +465,8 @@ void Path::drawArrow(Painter & painter, Vector pos, Angle angle, Attribute shape
 	    painter.setSymStrokeGradient(painter.strokeGradient(),
 					 painter.strokeGradientMatrix());
 	    painter.setSymFill(Attribute(color));
-	    painter.setSymGradient(painter.strokeGradient(), painter.strokeGradientMatrix());
+	    painter.setSymGradient(painter.strokeGradient(),
+				   painter.strokeGradientMatrix());
 	    painter.setSymPen(Attribute(painter.pen()));
 	    symbol->iObject->draw(painter);
 	}

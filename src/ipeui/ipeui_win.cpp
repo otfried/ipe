@@ -42,8 +42,11 @@
 #include <richedit.h>
 
 #include <algorithm>
+#include <filesystem>
 #include <memory>
 #include <sstream>
+
+namespace fs = std::filesystem;
 
 // --------------------------------------------------------------------
 
@@ -1569,12 +1572,15 @@ static int ipeui_fileDialog(lua_State * L) {
     ofn.nMaxFile = MAX_PATH;
     ofn.lpstrDefExt = L"ipe";
     if (name) {
-	WString wname(name);
-	wcsncpy(szFileName, wname.data(), MAX_PATH);
+	fs::path wname{reinterpret_cast<const char8_t *>(name)};
+	wname.make_preferred();
+	wcsncpy(szFileName, wname.c_str(), MAX_PATH - 1);
     }
+    std::wstring wdir;
     if (dir) {
-	WString wdir(dir);
-	ofn.lpstrInitialDir = wdir.data();
+	fs::path path{reinterpret_cast<const char8_t *>(dir)};
+	wdir = path.make_preferred().native();
+	ofn.lpstrInitialDir = wdir.c_str();
     }
     ofn.lpstrTitle = caption.data();
 
@@ -1588,8 +1594,8 @@ static int ipeui_fileDialog(lua_State * L) {
     }
     if (!result) return 0;
 
-    std::string s = wideToUtf8(ofn.lpstrFile);
-    lua_pushstring(L, s.c_str());
+    std::u8string s = fs::path(ofn.lpstrFile).generic_u8string();
+    lua_pushstring(L, reinterpret_cast<const char *>(s.c_str()));
     lua_pushinteger(L, ofn.nFilterIndex);
     return 2;
 }

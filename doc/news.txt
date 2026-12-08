@@ -16,6 +16,8 @@ Ipe 7.3.2 (unreleased)
 
  * Fix crash when undoing "rename layer" (bug #641).
 
+ * Fix file dialog sometimes not working in Windows (bug #635).
+
 ----------------------------------------------------------------------
 
 Ipe 7.3.1 (2026-11-28)

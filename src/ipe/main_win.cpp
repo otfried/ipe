@@ -56,10 +56,13 @@ static void setup_win_config(lua_State * L, const char * var, int folderId) {
 static void setup_globals(lua_State * L) {
     lua_getglobal(L, "package");
     const char * luapath = getenv("IPELUAPATH");
-    if (luapath)
+    if (luapath) {
 	lua_pushstring(L, luapath);
-    else
-	push_string(L, Platform::folder(FolderLua, "?.lua"));
+    } else {
+	String path = Platform::folder(FolderLua, "?.lua");
+	if (path.left(5) == "/wsl.") path = path.left(1) + path;
+	push_string(L, path);
+    }
     lua_setfield(L, -2, "path");
 
     lua_newtable(L); // config table
