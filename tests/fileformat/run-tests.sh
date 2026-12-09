@@ -33,14 +33,6 @@ fail() {
     failures=$((failures + 1))
 }
 
-# Documents with text objects can only be rendered if LaTeX is installed.
-if command -v pdflatex >/dev/null 2>&1; then
-    havelatex=yes
-else
-    havelatex=no
-    echo "pdflatex not found: not rendering documents with text objects"
-fi
-
 # Number of occurrences of an element start tag
 count() {
     grep -o "<$1\([[:space:]/>]\|\$\)" "$2" | wc -l
@@ -54,17 +46,22 @@ dtdvalid() {
     }
 }
 
+# LaTeX is not needed to parse a document, and CI machines do not have it.
+# But iperender runs LaTeX for every document with text objects, page titles,
+# page numbers, or section titles.  So a failure of iperender is accepted if
+# and only if it was caused by LaTeX not being installed.
 render() {
     f=$1
-    if grep -q '<text' "$f" && [ $havelatex = no ]; then return 0; fi
-    "$iperender" -svg "$f" render.svg >render.log 2>&1 || {
-        cat render.log
-        fail "$f: iperender -svg"
-    }
-    "$iperender" -png "$f" render.png >render.log 2>&1 || {
-        cat render.log
-        fail "$f: iperender -png"
-    }
+    for format in svg png; do
+        if ! "$iperender" -$format "$f" render.$format >render.log 2>&1; then
+            if grep -q 'error trying to run Pdflatex' render.log; then
+                echo "  (LaTeX not available: $format rendering skipped)"
+            else
+                cat render.log
+                fail "$f: iperender -$format"
+            fi
+        fi
+    done
 }
 
 readable() {
