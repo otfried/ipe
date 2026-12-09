@@ -9,8 +9,8 @@
 project = 'Ipe'
 copyright = '2026, Otfried Cheong'
 author = 'Otfried Cheong'
-version = '7.3.1'
-release = '7.3.1'
+version = '7.3.2'
+release = '7.3.2'
 
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
