@@ -1,0 +1,120 @@
+<ipe version="70301" creator="Ipe file format test">
+<ipestyle name="pagetest">
+<variant name="print" value="Print"/>
+<variant name="screen" value="Screen"/>
+<color name="mycolor" value="1 0.5 0"/>
+<pen name="mypen" value="2"/>
+<symbolsize name="mysize" value="6"/>
+<arrowsize name="myarrow" value="12"/>
+<opacity name="myopacity" value="0.5"/>
+<dashstyle name="mydash" value="[2] 0"/>
+<effect name="myeffect" duration="5" transition="2" effect="3"/>
+<symbol name="mark/one(sx)" transformations="translations">
+<path fill="sym-stroke">
+0.6 0 0 0.6 0 0 e
+</path>
+</symbol>
+<symbol name="mark/two(sx)" transformations="translations">
+<path fill="sym-stroke">
+-1 -1 m
+1 -1 l
+1 1 l
+-1 1 l
+h
+</path>
+</symbol>
+<symbol name="background">
+<path stroke="lightgray" pen="mypen">
+0 0 m
+100 100 l
+</path>
+</symbol>
+<pagestyle name="empty"/>
+<pagestyle name="styled" background="background">
+<map kind="pen" from="normal" to="mypen"/>
+<map kind="color" from="black" to="mycolor"/>
+</pagestyle>
+</ipestyle>
+<!-- All attributes of page, pagevariant, layer, and view elements. -->
+<page title="First page" section="Section one" subsection="Subsection one"
+marked="no" style="styled">
+<pagevariant variant="print" title="First page (print)"/>
+<pagevariant variant="screen" title="First page (screen)" skip="yes"/>
+<notes>Some notes about this page.
+They have two lines &amp; an entity.</notes>
+<layer name="alpha"/>
+<layer name="locked" edit="no"/>
+<layer name="nosnap" snap="never"/>
+<layer name="allsnap" snap="always" edit="yes"/>
+<layer name="visiblesnap" snap="visible"/>
+<layer name="withdata" data="some free-use string"/>
+<view layers="alpha" active="alpha"/>
+<view layers="alpha locked nosnap allsnap visiblesnap withdata" active="locked"
+effect="myeffect" name="all" marked="yes"/>
+<view layers="alpha nosnap" active="nosnap" marked="no" name="unmarked">
+<map kind="pen" from="normal" to="mypen"/>
+<map kind="symbolsize" from="normal" to="mysize"/>
+<map kind="arrowsize" from="normal" to="myarrow"/>
+<map kind="opacity" from="opaque" to="myopacity"/>
+<map kind="color" from="black" to="mycolor"/>
+<map kind="dashstyle" from="normal" to="mydash"/>
+<map kind="symbol" from="mark/one(sx)" to="mark/two(sx)"/>
+</view>
+<view layers="alpha nosnap" active="alpha">
+<transform layer="nosnap" matrix="1 0 0 1 20 20"/>
+<map kind="color" from="black" to="mycolor"/>
+<transform layer="alpha" matrix="2 0 0 2 0 0"/>
+</view>
+<path layer="alpha" stroke="black">
+0 0 m
+50 50 l
+</path>
+<path layer="locked" stroke="black">
+0 50 m
+50 100 l
+</path>
+<path layer="nosnap" stroke="black">
+10 10 m
+60 60 l
+</path>
+<use layer="allsnap" name="mark/one(sx)" pos="20 20" size="mysize"/>
+<use layer="visiblesnap" name="mark/two(sx)" pos="30 30" size="mysize"/>
+<path layer="withdata" stroke="black">
+70 70 m
+90 90 l
+</path>
+</page>
+<!-- Empty section and subsection attributes: take them from the title. -->
+<page title="Second page" section="" subsection="" marked="yes">
+<layer name="first"/>
+<layer name="second"/>
+<view layers="first second" active="second"/>
+<path layer="first" stroke="black">
+0 0 m
+10 10 l
+</path>
+<path stroke="red">
+10 10 m
+20 20 l
+</path>
+</page>
+<!-- No layers and no views: Ipe creates a default layer and view. -->
+<page title="Third page">
+<path stroke="black">
+0 0 m
+10 10 l
+</path>
+</page>
+<!-- Layers but no views. -->
+<page>
+<layer name="one"/>
+<layer name="two" edit="no"/>
+<path stroke="black">
+0 0 m
+10 10 l
+</path>
+</page>
+<page style="empty">
+<notes></notes>
+</page>
+</ipe>

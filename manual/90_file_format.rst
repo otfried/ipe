@@ -390,6 +390,19 @@ Common attributes
   objects can be deformed by transformations. Possible values are
   *affine* (the default), *rigid*, and *translations*.
 
+``variant`` (optional)
+  The name of a document variant (see the ``<variant>`` style element).
+  The object is displayed only when this variant is the current one.
+  Objects without a ``variant`` attribute are shown in all variants.
+
+``animate`` (optional)
+  A name used to animate the object between consecutive views in
+  HTML/JS presentations.
+
+``custom`` (optional)
+  A free-use string associated with the object.  Ipe makes no use of
+  it, it is intended for scripts and ipelets.
+
 
 Color attribute values
 ^^^^^^^^^^^^^^^^^^^^^^
@@ -947,8 +960,8 @@ The ``gradient`` element defines a gradient pattern.
 ``name`` (required)
   The symbolic name (to be used in the ``gradient`` attribute of ``<path>`` elements).
 
-``type`` (required)
-  Possible values are ``axial`` and ``radial``.
+``type`` (optional)
+  Possible values are ``axial`` (the default) and ``radial``.
 
 ``extend`` (optional)
   ``yes`` or ``no`` (the default).

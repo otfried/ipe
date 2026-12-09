@@ -25,14 +25,15 @@
 	  id CDATA #REQUIRED
 	  width CDATA #REQUIRED
 	  height CDATA #REQUIRED
-	  ColorSpace (DeviceGray|DeviceRGB|DeviceCMYK) "DeviceRGB"
+	  ColorSpace (DeviceGray|DeviceGrayAlpha|DeviceRGB|DeviceRGBAlpha) "DeviceRGB"
 	  BitsPerComponent CDATA #FIXED "8"
 	  ColorKey CDATA #IMPLIED
 	  length CDATA #IMPLIED
+	  alphaLength CDATA #IMPLIED
 	  encoding (base64) #IMPLIED
 	  Filter (FlateDecode|DCTDecode) #IMPLIED >
 
-<!ELEMENT page (notes?,layer*,view*,(group|image|use|text|path)*)>
+<!ELEMENT page (pagevariant*,notes?,layer*,view*,(group|image|use|text|path)*)>
 <!ATTLIST page
 	  title CDATA #IMPLIED
 	  section CDATA #IMPLIED
@@ -61,7 +62,7 @@
 	  active CDATA #REQUIRED
 	  effect CDATA "normal"
 	  name   CDATA ""
-	  marked (yes|no) "yes" >
+	  marked (yes|no) "no" >
 
 <!ELEMENT map EMPTY>
 <!ATTLIST map
@@ -85,6 +86,9 @@
 	  matrix CDATA "1 0 0 1 0 0"
 	  pin (yes|h|v) #IMPLIED
 	  transformations (affine|rigid|translations) "affine"
+	  custom CDATA #IMPLIED
+	  animate CDATA #IMPLIED
+	  variant CDATA #IMPLIED
 	  clip CDATA #IMPLIED 
 	  url CDATA #IMPLIED
 	  decoration CDATA #IMPLIED >
@@ -95,14 +99,20 @@
 	  matrix CDATA "1 0 0 1 0 0"
 	  pin (yes|h|v) #IMPLIED
 	  transformations (affine|rigid|translations) "affine"
+	  custom CDATA #IMPLIED
+	  animate CDATA #IMPLIED
+	  variant CDATA #IMPLIED
 	  opacity CDATA "normal"
 	  rect CDATA #REQUIRED
 	  bitmap CDATA #IMPLIED
+	  path CDATA #IMPLIED
 	  width CDATA #IMPLIED
 	  height CDATA #IMPLIED
-	  ColorSpace (DeviceGray|DeviceRGB|DeviceCMYK) "DeviceRGB"
+	  ColorSpace (DeviceGray|DeviceGrayAlpha|DeviceRGB|DeviceRGBAlpha) "DeviceRGB"
 	  BitsPerComponent CDATA #FIXED "8"
+	  ColorKey CDATA #IMPLIED
 	  length CDATA #IMPLIED
+	  alphaLength CDATA #IMPLIED
 	  encoding (base64) #IMPLIED
 	  Filter (FlateDecode|DCTDecode) #IMPLIED >
 
@@ -112,11 +122,14 @@
 	  matrix CDATA "1 0 0 1 0 0"
 	  pin (yes|h|v) #IMPLIED
 	  transformations (affine|rigid|translations) "affine"
+	  custom CDATA #IMPLIED
+	  animate CDATA #IMPLIED
+	  variant CDATA #IMPLIED
 	  name CDATA #REQUIRED
 	  size CDATA #IMPLIED
 	  pos CDATA #IMPLIED
 	  stroke CDATA "black"
-	  fill CDATA "black"
+	  fill CDATA "white"
 	  pen CDATA "normal" >
 
 <!ELEMENT text (#PCDATA)>
@@ -125,6 +138,9 @@
 	  matrix CDATA "1 0 0 1 0 0"
 	  pin (yes|h|v) #IMPLIED
 	  transformations (affine|rigid|translations) "affine"
+	  custom CDATA #IMPLIED
+	  animate CDATA #IMPLIED
+	  variant CDATA #IMPLIED
 	  type (label|minipage) "label"
 	  stroke CDATA "black"
 	  size CDATA #IMPLIED
@@ -143,6 +159,9 @@
 	  matrix CDATA "1 0 0 1 0 0"
 	  pin (yes|h|v) #IMPLIED
 	  transformations (affine|rigid|translations) "affine"
+	  custom CDATA #IMPLIED
+	  animate CDATA #IMPLIED
+	  variant CDATA #IMPLIED
 	  stroke CDATA #IMPLIED
 	  fill CDATA #IMPLIED
 	  tiling CDATA "normal"
@@ -158,7 +177,7 @@
 	  arrow CDATA #IMPLIED
 	  rarrow CDATA #IMPLIED >
 
-<!ELEMENT ipestyle ((bitmap|symbol|preamble|cmap|textstyle|layout|textpad|
+<!ELEMENT ipestyle ((bitmap|symbol|preamble|textstyle|layout|textpad|
 	  titlestyle|pagenumberstyle|pathstyle|gradient|tiling|effect|pagestyle|
 	  color|dashstyle|pen|textsize|textstretch|opacity|
 	  symbolsize|arrowsize|gridsize|anglesize|variant)*)>
@@ -201,7 +220,8 @@
 <!ATTLIST symbol 
 	  name CDATA #REQUIRED
 	  xform (yes|no) "no"
-	  transformations (affine|rigid|translations) #IMPLIED>
+	  transformations (affine|rigid|translations) #IMPLIED
+	  snap CDATA #IMPLIED>
 
 <!ELEMENT gradient (stop)+>
 <!ATTLIST gradient
@@ -224,9 +244,6 @@
 	  step CDATA #REQUIRED
 	  width CDATA #REQUIRED>
 	  
-<!ELEMENT cmap EMPTY>
-<!ATTLIST cmap font CDATA #REQUIRED>
-
 <!ELEMENT textstyle EMPTY>
 <!ATTLIST textstyle 
 	  name CDATA #REQUIRED
@@ -276,5 +293,5 @@
 	  name CDATA #REQUIRED
 	  duration CDATA #IMPLIED
 	  transition CDATA #IMPLIED
-	  effect CDATA #REQUIRED>
+	  effect CDATA #IMPLIED>
 

@@ -1,0 +1,10 @@
+<ipe version="70301">
+<!-- Without ColorSpace attribute, a bitmap is DeviceRGB. -->
+<bitmap id="default" width="4" height="2">
+ff0000 00ff00 0000ff ffff00
+00ffff ff00ff 000000 ffffff
+</bitmap>
+<page>
+<image rect="0 0 40 20" bitmap="default"/>
+</page>
+</ipe>

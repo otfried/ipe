@@ -1,0 +1,40 @@
+<ipe version="70301" creator="Ipe file format test">
+<preamble>\usepackage{amsmath}</preamble>
+<ipestyle name="texttest">
+<color name="mycolor" value="0.6 0 0"/>
+<opacity name="myopacity" value="0.5"/>
+<textsize name="mysize" value="\Large"/>
+<textstyle name="mylabel" type="label" begin="\textbf{" end="}"/>
+<textstyle name="myminipage" type="minipage" begin="\begin{center}" end="\end{center}"/>
+</ipestyle>
+<page>
+<layer name="alpha"/>
+<view layers="alpha" active="alpha"/>
+<text layer="alpha" pos="0 0">Default label</text>
+<text pos="0 20" type="label">Explicit label</text>
+<text pos="0 40" type="label" stroke="red" size="mysize" opacity="myopacity">Colored</text>
+<text pos="0 60" stroke="0.5" size="14">Gray, numeric size</text>
+<text pos="0 80" stroke="0.5 0.2 0.1" size="large">RGB, named size</text>
+<text pos="0 100" stroke="mycolor" style="mylabel">Styled label</text>
+<text pos="0 120" type="label" width="100" height="12" depth="3">Label with width</text>
+<text pos="0 140" type="label" valign="top" halign="left">top left</text>
+<text pos="0 160" type="label" valign="bottom" halign="right">bottom right</text>
+<text pos="0 180" type="label" valign="center" halign="center">center center</text>
+<text pos="0 200" type="label" valign="baseline">baseline</text>
+<text pos="0 220" type="label">$x^2 + y^2$</text>
+<text pos="0 240" type="label">a &lt; b \&amp; c &gt; d &quot;e&quot; &apos;f&apos;</text>
+<text pos="200 0" type="minipage" width="100">A minipage with a width.</text>
+<text pos="200 100" width="100">No type, but a width: also a minipage.</text>
+<text pos="200 200" type="minipage" width="120" height="40" depth="5" valign="top"
+halign="center">A minipage with all attributes.</text>
+<text pos="300 200" type="minipage" width="80" valign="bottom" halign="right"
+style="center">Centered style.</text>
+<text pos="300 100" type="minipage" width="80" valign="center" halign="left"
+style="itemize">An item.</text>
+<text pos="300 0" type="minipage" width="80" valign="baseline" style="myminipage"
+stroke="blue" size="small" opacity="myopacity"
+matrix="1 0 0 1 10 10" pin="h" transformations="rigid">A styled minipage.</text>
+<text pos="400 0" type="minipage" width="80" style="normal">Style normal.</text>
+<text pos="0 260" custom="c" animate="a" variant="print">Variant</text>
+</page>
+</ipe>

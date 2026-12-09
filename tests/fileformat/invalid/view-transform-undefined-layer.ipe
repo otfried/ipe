@@ -1,0 +1,8 @@
+<ipe version="70301">
+<page>
+<layer name="alpha"/>
+<view layers="alpha" active="alpha">
+<transform layer="beta" matrix="1 0 0 1 0 0"/>
+</view>
+</page>
+</ipe>

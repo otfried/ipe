@@ -1,0 +1,8 @@
+<ipe version="70301">
+<page>
+<layer name="alpha"/>
+<view layers="alpha" active="alpha">
+<map kind="font" from="a" to="b"/>
+</view>
+</page>
+</ipe>

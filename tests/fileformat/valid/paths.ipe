@@ -1,0 +1,210 @@
+<ipe version="70301" creator="Ipe file format test">
+<ipestyle name="pathtest">
+<color name="mycolor" value="0.2 0.4 0.8"/>
+<pen name="mypen" value="2"/>
+<arrowsize name="myarrow" value="10"/>
+<dashstyle name="mydash" value="[4 2] 0"/>
+<opacity name="myopacity" value="0.5"/>
+<opacity name="otheropacity" value="0.25"/>
+<tiling name="myhatch" angle="45" step="3" width="1"/>
+<gradient name="myaxial" type="axial" coords="0 0 100 0">
+<stop offset="0" color="1 0 0"/>
+<stop offset="1" color="0 0 1"/>
+</gradient>
+<gradient name="myradial" type="radial" coords="50 50 0 50 50 50">
+<stop offset="0" color="1 1 1"/>
+<stop offset="1" color="0 0.5 0"/>
+</gradient>
+<symbol name="arrow/normal(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/fnormal(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/mid-normal(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0.5 0 m
+-0.5 0.333 l
+-0.5 -0.333 l
+h
+</path>
+</symbol>
+</ipestyle>
+<page>
+<layer name="alpha"/>
+<view layers="alpha" active="alpha"/>
+<!-- Path construction operators -->
+<path layer="alpha">
+0 0 m
+100 0 l
+100 50 l
+h
+</path>
+<path>
+0 100 m
+50 120 l
+100 100 l
+</path>
+<path>
+0 200 m
+20 220 40 180 60 200 c
+</path>
+<path>
+0 300 m
+20 320 40 280 c
+</path>
+<path>
+0 400 m
+20 420 40 380 q
+</path>
+<path>
+0 500 m
+20 520 40 480 60 500 s
+</path>
+<path>
+0 600 m
+50 650 100 600 0.5 C
+</path>
+<path>
+0 700 m
+50 750 100 700 150 750 L
+</path>
+<path>
+0 800 m
+0 813.09
+5.38865 826.099
+14.6447 835.355
+23.9007 844.611
+36.91 850
+50 850
+63.09 850
+76.0993 844.611
+85.3553 835.355
+94.6113 826.099
+100 813.09 *
+50 850
+100 800 L
+</path>
+<path>
+1 0 0 1 200 100 e
+</path>
+<path>
+30 0 0 20 300 100 e
+10 0 0 10 300 100 e
+</path>
+<path>
+201 300 m
+1 0 0 1 200 300 200 301 a
+</path>
+<path>
+350 300 m
+50 0 0 50 300 300 300 350 a
+300 300 l
+h
+</path>
+<path>
+300 400 340 450 380 400 340 350 u
+</path>
+<path>
+300 500 m
+320 500 l
+h
+350 500 m
+370 500 l
+370 520 l
+h
+</path>
+<path>
+300 600 m
+310 610 l
+320 600 l
+300 650 m
+310 660 l
+</path>
+<path>
+300 700 m
+310 710 l
+320 700 l
+h
+350 700 m
+</path>
+<path>
+0 0 m
+50 100 100 0 150 100 c
+200 0 l
+250 50 300 0 0.3 C
+350 50 l
+h
+</path>
+<!-- Path attributes -->
+<path stroke="black" pin="yes" transformations="rigid" custom="c" animate="a" variant="print">
+0 0 m 10 10 l
+</path>
+<path stroke="black"> 0 0 m 10 10 l </path>
+<path stroke="mycolor"> 0 0 m 10 10 l </path>
+<path stroke="0.5"> 0 0 m 10 10 l </path>
+<path stroke="1 0 0.5"> 0 0 m 10 10 l </path>
+<path stroke="white"> 0 0 m 10 10 l </path>
+<path fill="mycolor">
+0 0 m 10 0 l 10 10 l h
+</path>
+<path fill="0.8">
+0 0 m 10 0 l 10 10 l h
+</path>
+<path stroke="black" fill="0.2 0.4 0.6">
+0 0 m 10 0 l 10 10 l h
+</path>
+<path stroke="black" dash="mydash"> 0 0 m 10 10 l </path>
+<path stroke="black" dash="[3 1] 0"> 0 0 m 10 10 l </path>
+<path stroke="black" dash="[3 1 2 1] 1.5"> 0 0 m 10 10 l </path>
+<path stroke="black" dash="dashed"> 0 0 m 10 10 l </path>
+<path stroke="black" pen="mypen"> 0 0 m 10 10 l </path>
+<path stroke="black" pen="1.75"> 0 0 m 10 10 l </path>
+<path stroke="black" pen="heavier"> 0 0 m 10 10 l </path>
+<path stroke="black" cap="0"> 0 0 m 10 10 l </path>
+<path stroke="black" cap="1"> 0 0 m 10 10 l </path>
+<path stroke="black" cap="2"> 0 0 m 10 10 l </path>
+<path stroke="black" join="0"> 0 0 m 10 10 l 20 0 l </path>
+<path stroke="black" join="1"> 0 0 m 10 10 l 20 0 l </path>
+<path stroke="black" join="2"> 0 0 m 10 10 l 20 0 l </path>
+<path fill="red" fillrule="wind">
+0 0 m 10 0 l 10 10 l h 2 2 m 8 2 l 8 8 l h
+</path>
+<path fill="red" fillrule="eofill">
+0 0 m 10 0 l 10 10 l h 2 2 m 8 2 l 8 8 l h
+</path>
+<path stroke="black" arrow="normal/normal"> 0 0 m 10 10 l </path>
+<path stroke="black" arrow="normal/myarrow"> 0 0 m 10 10 l </path>
+<path stroke="black" arrow="fnormal/7"> 0 0 m 10 10 l </path>
+<path stroke="black" arrow="mid-normal/normal"> 0 0 m 10 10 l 20 0 l </path>
+<path stroke="black" rarrow="normal/5.5"> 0 0 m 10 10 l </path>
+<path stroke="black" arrow="normal/normal" rarrow="fnormal/myarrow">
+0 0 m 10 10 l 20 0 l
+</path>
+<path stroke="black" arrow="normal/normal" rarrow="normal/normal">
+0 0 m 10 10 20 0 c
+</path>
+<path stroke="black" fill="red" opacity="myopacity"> 0 0 m 10 0 l 10 10 l h </path>
+<path stroke="black" fill="red" opacity="myopacity" stroke-opacity="otheropacity">
+0 0 m 10 0 l 10 10 l h
+</path>
+<path fill="red" tiling="myhatch"> 0 0 m 10 0 l 10 10 l h </path>
+<path fill="red" gradient="myaxial"> 0 0 m 100 0 l 100 10 l h </path>
+<path fill="red" gradient="myradial"> 0 0 m 100 0 l 100 100 l h </path>
+<path fill="red" tiling="myhatch" gradient="myaxial"> 0 0 m 100 0 l 100 10 l h </path>
+<path stroke="black" stroke-gradient="myaxial" pen="4"> 0 0 m 100 0 l 100 10 l </path>
+<path stroke="black" fill="red" gradient="myradial" stroke-gradient="myaxial" pen="4">
+0 0 m 100 0 l 100 100 l h
+</path>
+</page>
+</ipe>

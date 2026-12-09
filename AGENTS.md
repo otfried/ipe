@@ -61,6 +61,11 @@ make -C src/ipelua checkdocs
 # run the examples of the manual chapter "Scripts and ipelets" (needs ipescript)
 LD_LIBRARY_PATH=build/lib make -C src/ipelua doctest
 
+# the documents in tests/fileformat exercise the XML file format: they are
+# validated against doc/ipe.dtd (needs xmlstarlet) and read by ipetoipe and
+# iperender.  Update doc/ipe.dtd, the manual, and these documents together.
+LD_LIBRARY_PATH=$PWD/build/lib tests/fileformat/run-tests.sh build/bin
+
 # the manual must build without warnings
 sphinx-build -b html manual /tmp/manual-html
 

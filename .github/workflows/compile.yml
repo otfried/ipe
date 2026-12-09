@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - '.github/workflows/compile.yml'
+      - 'doc/ipe.dtd'
+      - 'tests/**'
       - 'src/**'
       - '!src/ipe-vscode/**'
       - '!src/ipe-web/**'
@@ -65,6 +67,10 @@ jobs:
         run: make -C src/ipelua checkdocs
       - name: Check Lua examples in documentation
         run: LD_LIBRARY_PATH="$GITHUB_WORKSPACE/build/lib" make -C src/ipelua doctest
+      - name: Test Ipe file format
+        run: |
+          sudo apt-get install xmlstarlet
+          LD_LIBRARY_PATH="$GITHUB_WORKSPACE/build/lib" tests/fileformat/run-tests.sh build/bin
       - run: 'echo "Status ${{ job.status }}"'
   BuildGTK2404:
     runs-on: ubuntu-24.04

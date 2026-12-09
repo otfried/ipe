@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70301" creator="Ipe file format test">
+<info created="D:20030127204100" modified="D:20261201120000" title="Test &amp; title"
+author="A. Author" subject="Testing &lt;info&gt;" keywords="ipe, test"
+language="de_DE" pagemode="fullscreen" numberpages="yes" sequentialtext="yes"
+tex="xetex" variant="print"/>
+<preamble>%&amp;
+\usepackage{amsmath}
+\newcommand{\R}{\mathbb{R}}
+</preamble>
+<ipestyle>
+<variant name="print" value="Print"/>
+</ipestyle>
+<page>
+</page>
+</ipe>

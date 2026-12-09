@@ -113,7 +113,7 @@ std::pair<int, int> Bitmap::init(const XmlAttributes & attr) {
 	iImp->iFlags |= EAlpha;
 	cs = cs.left(cs.size() - 5);
     }
-    if (cs == "DeviceRGB") iImp->iFlags |= ERGB;
+    if (cs.empty() || cs == "DeviceRGB") iImp->iFlags |= ERGB;
     String fi = attr["Filter"];
     if (fi == "DCTDecode")
 	iImp->iFlags |= EDCT;

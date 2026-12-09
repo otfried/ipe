@@ -1,0 +1,108 @@
+<?xml version="1.0"?>
+<ipe version="70301" creator="Ipe file format test">
+<!-- Every element that can appear inside an <ipestyle>. -->
+<ipestyle name="all-elements">
+<preamble>\newcommand{\teststyle}{x}</preamble>
+<layout paper="400 300" origin="10 20" frame="380 260" skip="4" crop="no"/>
+<textpad left="1" right="2" top="3" bottom="4"/>
+<titlestyle pos="0 250" size="large" color="navy" halign="center" valign="top"/>
+<pagenumberstyle pos="380 10" size="small" color="red" halign="right"
+valign="bottom">\ipeNumber{\arabic{ipePage}}{\arabic{ipePage}\Alph{ipeView}}</pagenumberstyle>
+<pathstyle cap="1" join="2" fillrule="wind"/>
+<color name="mycolor" value="0.5 0.25 0.75"/>
+<color name="mygray" value="0.4"/>
+<dashstyle name="mydash" value="[3 5 2 5] 0"/>
+<pen name="mypen" value="1.5"/>
+<textsize name="mysize" value="\Large"/>
+<textstretch name="mysize" value="1.5"/>
+<symbolsize name="mysymsize" value="5"/>
+<arrowsize name="myarrowsize" value="10"/>
+<gridsize name="mygrid" value="12"/>
+<anglesize name="myangle" value="30"/>
+<opacity name="myopacity" value="0.5"/>
+<variant name="print" value="Print version"/>
+<variant name="screen" value="Screen version"/>
+<textstyle name="mylabel" type="label" begin="\textbf{" end="}"/>
+<textstyle name="myminipage" type="minipage" begin="\begin{center}" end="\end{center}"/>
+<textstyle name="mydefault" begin="\begin{itemize}" end="\end{itemize}"/>
+<tiling name="myhatch" angle="30" step="4" width="1"/>
+<tiling name="myhatch2" angle="-60" step="3" width="0.5"/>
+<gradient name="myaxial" type="axial" coords="0 0 100 0">
+<stop offset="0" color="1 0 0"/>
+<stop offset="0.5" color="0 1 0" opacity="0.5"/>
+<stop offset="1" color="0 0 1"/>
+</gradient>
+<gradient name="myradial" type="radial" extend="yes" matrix="2 0 0 2 10 10"
+coords="0 0 0 0 0 50">
+<stop offset="0.2" color="1 1 0"/>
+<stop offset="0.8" color="0 0 0"/>
+</gradient>
+<gradient name="mydefaultaxial" coords="0 0 0 100">
+<stop offset="0" color="1 1 1"/>
+<stop offset="1" color="0 0 0"/>
+</gradient>
+<effect name="myeffect" duration="3" transition="2" effect="5"/>
+<effect name="mydefaulteffect" effect="0"/>
+<effect name="nameonly"/>
+<symbol name="mysymbol">
+<path stroke="red">
+0 0 m
+10 10 l
+</path>
+</symbol>
+<symbol name="mark/mine(sfpx)" transformations="translations" snap="0 0 5 5">
+<path stroke="sym-stroke" fill="sym-fill" pen="sym-pen">
+-1 -1 m
+1 -1 l
+1 1 l
+-1 1 l
+h
+</path>
+</symbol>
+<symbol name="rigidsymbol" transformations="rigid">
+<group>
+<path stroke="blue">
+0 0 m
+20 0 l
+</path>
+</group>
+</symbol>
+<symbol name="xformsymbol" xform="yes">
+<path stroke="black">
+0 0 m
+5 5 l
+</path>
+</symbol>
+<symbol name="decoration/test">
+<path stroke="black" fill="lightblue">
+100 100 m
+300 100 l
+300 200 l
+100 200 l
+h
+</path>
+</symbol>
+<symbol name="bg">
+<path stroke="gray" fill="lightgray">
+0 0 m
+400 0 l
+400 300 l
+0 300 l
+h
+</path>
+</symbol>
+<pagestyle name="plain"/>
+<pagestyle name="mypagestyle" background="bg">
+<map kind="pen" from="normal" to="mypen"/>
+<map kind="color" from="black" to="mycolor"/>
+</pagestyle>
+</ipestyle>
+<page>
+<layer name="alpha"/>
+<view layers="alpha" active="alpha"/>
+<path stroke="mycolor" dash="mydash" pen="mypen" opacity="myopacity">
+0 0 m
+100 100 l
+</path>
+</page>
+</ipe>

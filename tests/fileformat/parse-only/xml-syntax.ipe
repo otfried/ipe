@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<!-- XML syntax that Ipe accepts but that a DTD cannot express, or that
+     the Ipe writer never produces. -->
+<ipe version='70301' creator = "single and double quotes, spaces around equals"
+     unknown-attribute="ignored">
+<!-- comment before info -->
+<info title='A "quoted" title' author="An 'apostrophe'" tex='pdftex' unknown="ignored"/>
+<x-extension-before-style data="ignored"/>
+<ipestyle name='syntax'>
+<!-- comment inside style sheet -->
+<x-style-extension>
+<x-nested-extension/>
+</x-style-extension>
+<color name='mycolor' value='1 0 0'/>
+<symbol name="sym">
+<!-- comment inside symbol -->
+<path stroke="mycolor">
+0 0 m
+1 1 l
+</path>
+</symbol>
+</ipestyle>
+<x-extension-before-page/>
+<page title="Page &lt;1&gt; and more &quot;quoted&quot;" unknown-attribute="ignored">
+<x-extension-in-page>
+<x-nested-extension attr="1"/>
+</x-extension-in-page>
+<notes>Notes with &lt;markup&gt; and a
+second line.</notes>
+<layer name="alpha"/>
+<x-extension-between-layer-and-view/>
+<view layers="alpha" active="alpha">
+<x-extension-in-view/>
+<map kind="color" from="black" to="mycolor"/>
+</view>
+<!-- comment before an object -->
+<path
+   layer = 'alpha'
+   stroke
+   =
+   'mycolor'
+   unknown-attribute="ignored"
+   >
+0 0 m 10 10 l
+</path>
+<group>
+<x-extension-in-group/>
+<path stroke="black">
+  0   0   m
+  10  0   l
+</path>
+</group>
+<use name="sym" pos="10 10"/>
+<x-extension-after-objects/>
+</page>
+<x-extension-after-page/>
+</ipe>

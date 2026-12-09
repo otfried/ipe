@@ -1,0 +1,114 @@
+<ipe version="70301" creator="Ipe file format test">
+<!-- Bitmaps in all supported variants (4x2 pixels, except the JPEG image). -->
+<bitmap id="rgb-raw-base64" width="4" height="2" length="24" ColorSpace="DeviceRGB"
+BitsPerComponent="8" encoding="base64">
+/wAAAP8AAAD///8AAP///wD/AAAA////
+</bitmap>
+<bitmap id="rgb-raw-hex" width="4" height="2" length="24" ColorSpace="DeviceRGB">
+ff0000 00ff00 0000ff ffff00
+00ffff ff00ff 000000 ffffff
+</bitmap>
+<bitmap id="rgb-flate" width="4" height="2" length="20" ColorSpace="DeviceRGB"
+Filter="FlateDecode" encoding="base64">
+eJz7z8DA8B+E//+HEFAOAIOUC/U=
+</bitmap>
+<bitmap id="gray-flate" width="4" height="2" length="16" ColorSpace="DeviceGray"
+Filter="FlateDecode" encoding="base64">
+eJxjcGj4/7/BgQEAD78Dfw==
+</bitmap>
+<bitmap id="gray-raw-hex" width="4" height="2" ColorSpace="DeviceGray">
+00 40 80 ff ff 80 40 00
+</bitmap>
+<bitmap id="rgbalpha-flate" width="4" height="2" length="32" ColorSpace="DeviceRGBAlpha"
+Filter="FlateDecode" encoding="base64">
+eJz7/5+B4QTDf4YUBiDxH8gBEilA1gkw6/9/APWEEEs=
+</bitmap>
+<bitmap id="rgbalpha-flate-separate" width="4" height="2" length="20" alphaLength="16"
+ColorSpace="DeviceRGBAlpha" Filter="FlateDecode" encoding="base64">
+eJz7z8DA8B+E//+HEFAOAIOUC/V4nPt/IoWBIeXEfwATiwRX
+</bitmap>
+<bitmap id="rgbalpha-raw-separate" width="4" height="2" length="24" alphaLength="8"
+ColorSpace="DeviceRGBAlpha">
+ff000000ff000000ffffff0000ffffff00ff000000ffffff
+ffc864000064c8ff
+</bitmap>
+<bitmap id="grayalpha-raw" width="4" height="2" length="16" ColorSpace="DeviceGrayAlpha">
+ff00c840648000ff00ff6480c840ff00
+</bitmap>
+<bitmap id="colorkey" width="4" height="2" length="24" ColorSpace="DeviceRGB"
+ColorKey="ff0000">
+ff0000 00ff00 0000ff ffff00
+00ffff ff00ff 000000 ff0000
+</bitmap>
+<bitmap id="jpeg" width="8" height="8" length="645" ColorSpace="DeviceRGB"
+Filter="DCTDecode" encoding="base64">
+/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdA
+SFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2Nj
+Y2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAIAAgDASIAAhEBAxEB/8QA
+HwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIh
+MUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVW
+V1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXG
+x8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQF
+BgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAV
+YnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOE
+hYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq
+8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCrYaJ0+WiiisauIqc25eBxVX2K1P/Z
+</bitmap>
+<ipestyle name="bitmaptest">
+<opacity name="half" value="0.5"/>
+<!-- Bitmaps are also allowed inside style sheets. -->
+<bitmap id="in-style" width="4" height="2" length="16" ColorSpace="DeviceGray"
+Filter="FlateDecode" encoding="base64">
+eJxjcGj4/7/BgQEAD78Dfw==
+</bitmap>
+<symbol name="imagesymbol">
+<image rect="0 0 40 20" bitmap="in-style"/>
+</symbol>
+</ipestyle>
+<page>
+<layer name="alpha"/>
+<view layers="alpha" active="alpha"/>
+<image layer="alpha" rect="0 0 40 20" bitmap="rgb-raw-base64"/>
+<image rect="50 0 90 20" bitmap="rgb-raw-hex"/>
+<image rect="100 0 140 20" bitmap="rgb-flate"/>
+<image rect="150 0 190 20" bitmap="gray-flate"/>
+<image rect="0 30 40 50" bitmap="gray-raw-hex"/>
+<image rect="50 30 90 50" bitmap="rgbalpha-flate"/>
+<image rect="100 30 140 50" bitmap="rgbalpha-flate-separate"/>
+<image rect="150 30 190 50" bitmap="rgbalpha-raw-separate"/>
+<image rect="0 60 40 80" bitmap="grayalpha-raw"/>
+<image rect="50 60 90 80" bitmap="colorkey"/>
+<image rect="100 60 140 80" bitmap="jpeg"/>
+<!-- Attributes of image objects. -->
+<image rect="40 20 0 0" bitmap="rgb-flate" matrix="1 0 0 1 200 0" pin="yes"
+transformations="translations"/>
+<image rect="0 0 40 20" bitmap="rgb-flate" matrix="0 1 -1 0 300 0" pin="h"
+transformations="rigid"/>
+<use name="imagesymbol" pos="0 100"/>
+<group matrix="1 0 0 1 0 120">
+<image rect="0 0 40 20" bitmap="rgb-raw-hex"/>
+</group>
+<!-- Images that carry their bitmap data themselves. -->
+<image rect="0 150 40 170" width="4" height="2" length="20" ColorSpace="DeviceRGB"
+Filter="FlateDecode" encoding="base64">
+eJz7z8DA8B+E//+HEFAOAIOUC/U=
+</image>
+<image rect="50 150 90 170" width="4" height="2" ColorSpace="DeviceGray">
+00 40 80 ff ff 80 40 00
+</image>
+<image rect="100 150 140 170" width="4" height="2" length="32" ColorSpace="DeviceRGBAlpha"
+Filter="FlateDecode" encoding="base64" opacity="half">
+eJz7/5+B4QTDf4YUBiDxH8gBEilA1gkw6/9/APWEEEs=
+</image>
+<image rect="150 150 190 170" width="4" height="2" length="20" alphaLength="16"
+ColorSpace="DeviceRGBAlpha" Filter="FlateDecode" encoding="base64">
+eJz7z8DA8B+E//+HEFAOAIOUC/V4nPt/IoWBIeXEfwATiwRX
+</image>
+<image rect="0 180 40 200" bitmap="rgb-flate" opacity="half"/>
+<image rect="0 0 40 20" bitmap="rgb-flate" custom="c" animate="a" variant="print"/>
+<!-- An image stored in a separate file. -->
+<image rect="0 210 40 230" path="external.png"/>
+<image rect="50 210 90 230" path="./external.png" opacity="half"/>
+<image rect="100 210 140 230" path="/tmp/external.png"/>
+</page>
+</ipe>

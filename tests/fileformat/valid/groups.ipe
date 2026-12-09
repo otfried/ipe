@@ -1,0 +1,73 @@
+<ipe version="70301" creator="Ipe file format test">
+<ipestyle name="grouptest">
+<variant name="print" value="Print"/>
+<symbol name="mark/disk(sx)" transformations="translations">
+<path fill="sym-stroke">
+0.6 0 0 0.6 0 0 e
+</path>
+</symbol>
+<symbol name="decoration/test">
+<path stroke="black" fill="lightblue">
+100 100 m
+300 100 l
+300 200 l
+100 200 l
+h
+</path>
+</symbol>
+</ipestyle>
+<page>
+<layer name="alpha"/>
+<layer name="beta"/>
+<view layers="alpha beta" active="alpha"/>
+<!-- A group with all its attributes. -->
+<group layer="alpha" matrix="1 0 0 1 10 20" pin="yes" transformations="rigid"
+clip="0 0 m 100 0 l 100 100 l 0 100 l h" url="https://otfried.github.io/ipe/"
+decoration="test">
+<path stroke="black">
+0 0 m
+50 50 l
+</path>
+<text pos="10 10" type="label">hello</text>
+</group>
+<group matrix="2 0 0 2 0 0" pin="h" transformations="translations">
+<path stroke="red">
+0 0 m
+10 10 l
+</path>
+</group>
+<group layer="beta" pin="v" transformations="affine" url="goto:1">
+<path stroke="green">
+0 0 m
+10 10 l
+</path>
+</group>
+<!-- An empty group. -->
+<group>
+</group>
+<!-- Nested groups with matrices and clipping paths at every level. -->
+<group matrix="1 0 0 1 100 100" clip="0 0 m 200 0 l 200 200 l 0 200 l h">
+<group matrix="0.5 0 0 0.5 10 10" clip="50 50 m 1 0 0 1 50 50 e">
+<group matrix="0 1 -1 0 0 0" url="launch:summary.txt">
+<path stroke="blue" fill="yellow">
+0 0 m
+40 0 l
+40 40 l
+h
+</path>
+</group>
+<path stroke="black">
+0 0 m
+10 10 l
+</path>
+</group>
+<use name="mark/disk(sx)" pos="20 20" size="normal"/>
+</group>
+<group variant="print" custom="data" animate="mygroup">
+<path stroke="black">
+0 0 m
+10 10 l
+</path>
+</group>
+</page>
+</ipe>

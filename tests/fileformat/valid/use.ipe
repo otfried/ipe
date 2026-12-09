@@ -1,0 +1,69 @@
+<ipe version="70301" creator="Ipe file format test">
+<ipestyle name="usetest">
+<color name="mycolor" value="0 0.6 0"/>
+<pen name="mypen" value="2"/>
+<symbolsize name="mysize" value="8"/>
+<symbol name="plain">
+<path stroke="black" fill="yellow">
+0 0 m
+10 0 l
+10 10 l
+h
+</path>
+</symbol>
+<symbol name="mark/s(s)" transformations="translations">
+<path stroke="sym-stroke">
+-1 -1 m
+1 1 l
+</path>
+</symbol>
+<symbol name="mark/f(f)" transformations="translations">
+<path fill="sym-fill">
+-1 -1 m
+1 -1 l
+1 1 l
+h
+</path>
+</symbol>
+<symbol name="mark/p(p)" transformations="translations">
+<path stroke="black" pen="sym-pen">
+-1 -1 m
+1 1 l
+</path>
+</symbol>
+<symbol name="mark/x(x)" transformations="translations">
+<path stroke="black">
+-1 -1 m
+1 1 l
+</path>
+</symbol>
+<symbol name="mark/all(sfpx)" transformations="translations">
+<path stroke="sym-stroke" fill="sym-fill" pen="sym-pen">
+-1 -1 m
+1 -1 l
+1 1 l
+h
+</path>
+</symbol>
+</ipestyle>
+<page>
+<layer name="alpha"/>
+<view layers="alpha" active="alpha"/>
+<use layer="alpha" name="plain"/>
+<use name="plain" pos="20 30"/>
+<use name="plain" matrix="2 0 0 2 100 100"/>
+<use name="mark/s(s)" pos="1 2" stroke="red"/>
+<use name="mark/s(s)" pos="1 2" stroke="mycolor"/>
+<use name="mark/s(s)" pos="1 2" stroke="0.5"/>
+<use name="mark/s(s)" pos="1 2" stroke="0.1 0.2 0.3"/>
+<use name="mark/f(f)" pos="3 4" fill="blue"/>
+<use name="mark/p(p)" pos="3 4" pen="mypen"/>
+<use name="mark/p(p)" pos="3 4" pen="1.25"/>
+<use name="mark/x(x)" pos="5 6" size="mysize"/>
+<use name="mark/x(x)" pos="5 6" size="2.5"/>
+<use name="mark/all(sfpx)" pos="7 8" stroke="red" fill="blue" pen="mypen" size="mysize"/>
+<use name="mark/all(sfpx)" pos="7 8" stroke="red" fill="blue" pen="1" size="3"
+pin="yes" transformations="translations"/>
+<use name="plain" custom="c" animate="a" variant="print"/>
+</page>
+</ipe>
