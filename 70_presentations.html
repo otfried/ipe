@@ -356,83 +356,6 @@ not indicate different views at all:</p>
 </pre></div>
 </div>
 </div>
-<div class="section" id="gradient-patterns">
-<span id="id2"></span><h2>Gradient patterns<a class="headerlink" href="#gradient-patterns" title="Permalink to this headline">¶</a></h2>
-<p>Gradient patterns allow to shade objects with continuously changing
-colors.  This is often used for backgrounds, or to achieve the
-illusion of three-dimensional spheres or cylinders.</p>
-<p>The intended use of gradients is to allow the creation of attractive
-symbols inside the style sheet, for backgrounds, as bullets in item
-lists (see next section), or simply to define attractive glassy-ball
-symbols and the like that can be used through the <em>Use symbol</em>
-ipelet.</p>
-<p>The Ipe user interface does not offer any way of creating or editing
-gradients.  If your stylesheet defines a gradient, then it is possible
-to fill a path object with this gradient, but getting the gradient
-coordinate system right is not trivial.  (The trick is to draw the
-path object at gradient coordinates, and translate/rotate it to the
-final location afterwards.)</p>
-<p>The definition of a linear (axial) gradient looks like this:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;gradient</span> <span class="na">name=</span><span class="s">&quot;linear&quot;</span> <span class="na">type=</span><span class="s">&quot;axial&quot;</span> <span class="na">extend=</span><span class="s">&quot;yes&quot;</span> <span class="na">coords=</span><span class="s">&quot;75 0 325 0&quot;</span><span class="nt">&gt;</span>
-  <span class="nt">&lt;stop</span> <span class="na">offset=</span><span class="s">&quot;0.05&quot;</span> <span class="na">color=</span><span class="s">&quot;1 0.4 0&quot;</span><span class="nt">/&gt;</span>
-  <span class="nt">&lt;stop</span> <span class="na">offset=</span><span class="s">&quot;0.95&quot;</span> <span class="na">color=</span><span class="s">&quot;1 1 0.4&quot;</span><span class="nt">/&gt;</span>
-<span class="nt">&lt;/gradient&gt;</span>
-</pre></div>
-</div>
-<p>If used like this:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;path</span> <span class="na">stroke=</span><span class="s">&quot;0&quot;</span> <span class="na">fill=</span><span class="s">&quot;1&quot;</span> <span class="na">gradient=</span><span class="s">&quot;linear&quot;</span> <span class="na">pen=</span><span class="s">&quot;3&quot;</span><span class="nt">&gt;</span>
-  50 50 m 350 50 l 350 150 l 50 150 l h
-<span class="nt">&lt;/path&gt;</span>
-</pre></div>
-</div>
-<p>it will look like this:</p>
-<img alt="_images/lingrad1.svg" class="align-center" src="_images/lingrad1.svg" /><p>A radial gradient looks like this:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;gradient</span> <span class="na">name=</span><span class="s">&quot;radial&quot;</span> <span class="na">type=</span><span class="s">&quot;radial&quot;</span> <span class="na">extend=</span><span class="s">&quot;yes&quot;</span>
-          <span class="na">coords=</span><span class="s">&quot;200 100 0 200 100 150&quot;</span><span class="nt">&gt;</span>
-  <span class="nt">&lt;stop</span> <span class="na">offset=</span><span class="s">&quot;0&quot;</span> <span class="na">color=</span><span class="s">&quot;1 0 0&quot;</span><span class="nt">/&gt;</span>
-  <span class="nt">&lt;stop</span> <span class="na">offset=</span><span class="s">&quot;0.5&quot;</span> <span class="na">color=</span><span class="s">&quot;0 0 1&quot;</span><span class="nt">/&gt;</span>
-  <span class="nt">&lt;stop</span> <span class="na">offset=</span><span class="s">&quot;1&quot;</span> <span class="na">color=</span><span class="s">&quot;1 0 0&quot;</span><span class="nt">/&gt;</span>
-<span class="nt">&lt;/gradient&gt;</span>
-</pre></div>
-</div>
-<p>It will look like this:</p>
-<img alt="_images/radgrad1.svg" class="align-center" src="_images/radgrad1.svg" /><p>A common use of radial gradients is to define glassy balls like this:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;gradient</span> <span class="na">name=</span><span class="s">&quot;ball&quot;</span> <span class="na">type=</span><span class="s">&quot;radial&quot;</span> <span class="na">coords=</span><span class="s">&quot;-4 10 2 0 0 18&quot;</span><span class="nt">&gt;</span>
-  <span class="nt">&lt;stop</span> <span class="na">offset=</span><span class="s">&quot;0&quot;</span> <span class="na">color=</span><span class="s">&quot;1 1 1&quot;</span><span class="nt">/&gt;</span>
-  <span class="nt">&lt;stop</span> <span class="na">offset=</span><span class="s">&quot;1&quot;</span> <span class="na">color=</span><span class="s">&quot;0 0 1&quot;</span><span class="nt">/&gt;</span>
-<span class="nt">&lt;/gradient&gt;</span>
-</pre></div>
-</div>
-<p>Note that the gradient is centered at <em>0 0</em>, so it needs to be
-moved to the location where it is used:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;path</span> <span class="na">matrix=</span><span class="s">&quot;3 0 0 3 100 100&quot;</span> <span class="na">fill=</span><span class="s">&quot;1&quot;</span> <span class="na">gradient=</span><span class="s">&quot;ball&quot;</span><span class="nt">&gt;</span>
-  18 0 0 18 0 0 e
-<span class="nt">&lt;/path&gt;</span>
-</pre></div>
-</div>
-<img alt="_images/radgrad2.svg" class="align-center" src="_images/radgrad2.svg" /><p>Normally, you would define a symbol looking like a glassy ball in your
-style sheet:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;ipestyle&gt;</span>
-  <span class="nt">&lt;gradient</span> <span class="na">name=</span><span class="s">&quot;ball&quot;</span> <span class="na">type=</span><span class="s">&quot;radial&quot;</span> <span class="na">coords=</span><span class="s">&quot;-4 10 2 0 0 18&quot;</span><span class="nt">&gt;</span>
-    <span class="nt">&lt;stop</span> <span class="na">offset=</span><span class="s">&quot;0&quot;</span> <span class="na">color=</span><span class="s">&quot;1 1 1&quot;</span><span class="nt">/&gt;</span>
-    <span class="nt">&lt;stop</span> <span class="na">offset=</span><span class="s">&quot;1&quot;</span> <span class="na">color=</span><span class="s">&quot;0 0 1&quot;</span><span class="nt">/&gt;</span>
-  <span class="nt">&lt;/gradient&gt;</span>
-  <span class="nt">&lt;symbol</span> <span class="na">name=</span><span class="s">&quot;ball(x)&quot;</span> <span class="na">transformations=</span><span class="s">&quot;translations&quot;</span><span class="nt">&gt;</span>
-    <span class="nt">&lt;path</span> <span class="na">fill=</span><span class="s">&quot;1&quot;</span> <span class="na">gradient=</span><span class="s">&quot;ball&quot;</span><span class="nt">&gt;</span> 18 0 0 18 0 0 e <span class="nt">&lt;/path&gt;</span>
-  <span class="nt">&lt;/symbol&gt;</span>
-<span class="nt">&lt;/ipestyle&gt;</span>
-</pre></div>
-</div>
-<p>The glassy ball can then be used in the document using the <em>Use
-symbol</em> ipelet.  Note that <code class="docutils literal notranslate"><span class="pre">transformations=&quot;translations&quot;</span></code> ensures
-that stretching your drawing does not change the glassy ball.  Adding
-the <code class="docutils literal notranslate"><span class="pre">(x)</span></code> suffix to the symbol name allows you to resize the glassy
-ball by changing the symbol size from the properties (the same
-selector used to change the mark size).</p>
-<p>For the precise syntax of the gradient definition see <a class="reference internal" href="90_file_format.html#gradient-element"><span class="std std-ref">here</span></a>.  The easiest method of creating gradients,
-though, is to use an SVG editor such as <strong class="program">Inkscape</strong> and to
-convert the SVG gradient to Ipe format using <strong class="program">svgtoipe</strong>.</p>
-</div>
 <div class="section" id="prettier-bullet-points">
 <h2>Prettier bullet points<a class="headerlink" href="#prettier-bullet-points" title="Permalink to this headline">¶</a></h2>
 <p>Presentations often make use of <code class="docutils literal notranslate"><span class="pre">itemize</span></code> environments.  You can
@@ -512,7 +435,6 @@ large enough.</p>
 </ul>
 </li>
 <li><a class="reference internal" href="#making-your-own-presentation-style-sheet">Making your own presentation style sheet</a></li>
-<li><a class="reference internal" href="#gradient-patterns">Gradient patterns</a></li>
 <li><a class="reference internal" href="#prettier-bullet-points">Prettier bullet points</a></li>
 <li><a class="reference internal" href="#filming-from-the-canvas">Filming from the canvas</a></li>
 </ul>

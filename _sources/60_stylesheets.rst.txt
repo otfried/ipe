@@ -229,6 +229,193 @@ For inspiration, have a look at the decoration symbols in the
 stylesheet :file:`decorations.isy` that comes with Ipe.
 
 
+.. _gradient-patterns:
+
+Gradient patterns
+-----------------
+
+Gradient patterns allow to shade objects with continuously changing
+colors.  This is often used for backgrounds, or to achieve the
+illusion of three-dimensional spheres or cylinders.  
+
+The Ipe user interface does not offer a dedicated gradient editor, but
+the *Symbols* ipelet has two functions, *Create gradient (in new style
+sheet)* and *Create gradient (in top style sheet)*, that create a gradient 
+for you: select two marks to create an axial gradient between their
+positions, or two circles to create a radial gradient between their
+boundaries --- in both cases, the two color stops are taken from the
+stroke colors of the two objects, and ``extend`` is set to ``yes``.
+
+The easiest method of creating more complicated gradients is to use an 
+SVG editor such as :program:`Inkscape` and to convert the SVG gradient 
+to Ipe format using :program:`svgtoipe`.
+
+Once your stylesheet defines a gradient, you can use it to both 
+*fill* the object's interior by setting the *gradient* of the object,
+and to *stroke* the objects's outline by setting the *stroke* *gradient*.
+
+Note that the gradient's coordinate system is normally the original 
+coordinate system in which the path was drawn.  To get the gradient right,
+you have to draw the path object at gradient coordinates, and translate/rotate 
+it to its final location afterwards.  For axial gradients, there is an easier
+alternative, described in :ref:`automatic-gradient-placement` below.
+
+We go through some examples of gradients and how they can be used.
+If you edit gradients by hand, you can find the precise syntax of the gradient definition 
+:ref:`here<gradient-element>`.  
+
+The definition of a linear (axial) gradient looks like this:
+
+.. code-block:: xml
+
+  <gradient name="linear" type="axial" extend="yes" coords="75 0 325 0">
+    <stop offset="0.05" color="1 0.4 0"/>
+    <stop offset="0.95" color="1 1 0.4"/>
+  </gradient>
+
+If used like this:
+
+.. code-block:: xml
+
+  <path stroke="0" fill="1" gradient="linear" pen="3">
+    50 50 m 350 50 l 350 150 l 50 150 l h
+  </path>
+
+it will look like this:
+
+.. image:: images/lingrad1.*
+   :align: center
+
+A radial gradient looks like this:
+
+.. code-block:: xml
+
+  <gradient name="radial" type="radial" extend="yes"
+  	    coords="200 100 0 200 100 150">
+    <stop offset="0" color="1 0 0"/>
+    <stop offset="0.5" color="0 0 1"/>
+    <stop offset="1" color="1 0 0"/>
+  </gradient>
+
+It will look like this:
+
+.. image:: images/radgrad1.*
+   :align: center
+
+A common use of radial gradients is to define glassy balls like this:
+
+.. code-block:: xml
+
+  <gradient name="ball" type="radial" coords="-4 10 2 0 0 18">
+    <stop offset="0" color="1 1 1"/>
+    <stop offset="1" color="0 0 1"/>
+  </gradient>
+
+Note that the gradient is centered at *0 0*, so it needs to be
+moved to the location where it is used:
+
+.. code-block:: xml
+
+  <path matrix="3 0 0 3 100 100" fill="1" gradient="ball">
+    18 0 0 18 0 0 e
+  </path>
+
+.. image:: images/radgrad2.*
+   :align: center
+
+Normally, you would define a symbol looking like a glassy ball in your
+style sheet:
+
+.. code-block:: xml
+
+  <ipestyle>
+    <gradient name="ball" type="radial" coords="-4 10 2 0 0 18">
+      <stop offset="0" color="1 1 1"/>
+      <stop offset="1" color="0 0 1"/>
+    </gradient>
+    <symbol name="ball(x)" transformations="translations">
+      <path fill="1" gradient="ball"> 18 0 0 18 0 0 e </path>
+    </symbol>
+  </ipestyle>
+
+The glassy ball can then be used in the document using the *Use
+symbol* ipelet.  Note that ``transformations="translations"`` ensures
+that stretching your drawing does not change the glassy ball.  Adding
+the ``(x)`` suffix to the symbol name allows you to resize the glassy
+ball by changing the symbol size from the properties (the same
+selector used to change the mark size).
+
+.. _automatic-gradient-placement:
+
+Automatic gradient placement
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Positioning an axial or radial gradient on a path
+object normally requires you to design the path in the gradient's own
+coordinate system, and then move it into place with a ``matrix``
+attribute.  For *axial* gradients, there is a simpler alternative: if
+the name of the gradient ends with ``@``, its two endpoints are placed
+automatically, based on the geometry of the path object it is used
+on --- both for (fill) gradients and for stroke gradients.
+
+This can be used, for instance, to draw the edges of a graph with a
+color that fades from one endpoint to the other, say blue at the tail
+and red at the head of each edge.  With a stroke gradient whose
+name ends in ``@``, you can simply draw each edge as an ordinary
+polyline or curve and apply the same gradient to all of them --- Ipe
+places the gradient along each edge automatically, tail to head,
+whatever its position, length, or direction.
+
+* If the path's first subpath is an open curve (that is, not closed,
+  and not an ellipse or closed B-spline), the two endpoints of the
+  gradient are placed on the start and end point of that subpath.
+  This is the case in the graph edge example.
+
+* Otherwise, the two endpoints are placed on two corners of the
+  path's bounding box: if the gradient's own ``coords`` are
+  horizontal, on the bottom-left and bottom-right corner; if they are
+  vertical, on the bottom-left and top-left corner; and otherwise
+  (for a diagonal gradient), on the bottom-left and top-right corner.
+
+This placement is computed from the path's own coordinates, before
+its ``matrix`` attribute is applied, so you can freely move, scale, or
+rotate the path object afterwards --- the gradient moves along with
+it, rather than staying fixed in the page.
+
+For example, this style sheet gradient:
+
+.. code-block:: xml
+
+  <gradient name="fade@" type="axial" coords="0 0 100 0">
+    <stop offset="0" color="0 0 1"/>
+    <stop offset="1" color="1 0 0"/>
+  </gradient>
+
+used as the stroke of a graph edge:
+
+.. code-block:: xml
+
+  <path stroke="0" pen="fat" stroke-gradient="fade@">
+    120 540 m 260 490 l
+  </path>
+
+will stroke the edge in blue at *120 540* and in red at *260 490*,
+regardless of the actual length or direction of the segment --- and
+the same gradient attribute can simply be copied to every edge in the
+graph.  Used instead as the ``gradient`` of a closed path, such as a
+rectangle:
+
+.. code-block:: xml
+
+  <path matrix="1 0 0 1 100 100" fill="1" gradient="fade@">
+    0 0 m 80 0 l 80 40 l 0 40 l h
+  </path>
+
+it shades the rectangle from blue at the left to red at the right,
+regardless of the rectangle's actual size, and will keep doing so if
+you later resize, move, or rotate it.
+
+
 More about stylesheets
 ----------------------
 

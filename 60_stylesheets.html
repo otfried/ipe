@@ -243,10 +243,150 @@ open in your text editor.</p></li>
 <p>For inspiration, have a look at the decoration symbols in the
 stylesheet <code class="file docutils literal notranslate"><span class="pre">decorations.isy</span></code> that comes with Ipe.</p>
 </div>
+<div class="section" id="gradient-patterns">
+<span id="id1"></span><h2>Gradient patterns<a class="headerlink" href="#gradient-patterns" title="Permalink to this headline">¶</a></h2>
+<p>Gradient patterns allow to shade objects with continuously changing
+colors.  This is often used for backgrounds, or to achieve the
+illusion of three-dimensional spheres or cylinders.</p>
+<p>The Ipe user interface does not offer a dedicated gradient editor, but
+the <em>Symbols</em> ipelet has two functions, <em>Create gradient (in new style
+sheet)</em> and <em>Create gradient (in top style sheet)</em>, that create a gradient
+for you: select two marks to create an axial gradient between their
+positions, or two circles to create a radial gradient between their
+boundaries — in both cases, the two color stops are taken from the
+stroke colors of the two objects, and <code class="docutils literal notranslate"><span class="pre">extend</span></code> is set to <code class="docutils literal notranslate"><span class="pre">yes</span></code>.</p>
+<p>The easiest method of creating more complicated gradients is to use an
+SVG editor such as <strong class="program">Inkscape</strong> and to convert the SVG gradient
+to Ipe format using <strong class="program">svgtoipe</strong>.</p>
+<p>Once your stylesheet defines a gradient, you can use it to both
+<em>fill</em> the object’s interior by setting the <em>gradient</em> of the object,
+and to <em>stroke</em> the objects’s outline by setting the <em>stroke</em> <em>gradient</em>.</p>
+<p>Note that the gradient’s coordinate system is normally the original
+coordinate system in which the path was drawn.  To get the gradient right,
+you have to draw the path object at gradient coordinates, and translate/rotate
+it to its final location afterwards.  For axial gradients, there is an easier
+alternative, described in <a class="reference internal" href="#automatic-gradient-placement"><span class="std std-ref">Automatic gradient placement</span></a> below.</p>
+<p>We go through some examples of gradients and how they can be used.
+If you edit gradients by hand, you can find the precise syntax of the gradient definition
+<a class="reference internal" href="90_file_format.html#gradient-element"><span class="std std-ref">here</span></a>.</p>
+<p>The definition of a linear (axial) gradient looks like this:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;gradient</span> <span class="na">name=</span><span class="s">&quot;linear&quot;</span> <span class="na">type=</span><span class="s">&quot;axial&quot;</span> <span class="na">extend=</span><span class="s">&quot;yes&quot;</span> <span class="na">coords=</span><span class="s">&quot;75 0 325 0&quot;</span><span class="nt">&gt;</span>
+  <span class="nt">&lt;stop</span> <span class="na">offset=</span><span class="s">&quot;0.05&quot;</span> <span class="na">color=</span><span class="s">&quot;1 0.4 0&quot;</span><span class="nt">/&gt;</span>
+  <span class="nt">&lt;stop</span> <span class="na">offset=</span><span class="s">&quot;0.95&quot;</span> <span class="na">color=</span><span class="s">&quot;1 1 0.4&quot;</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/gradient&gt;</span>
+</pre></div>
+</div>
+<p>If used like this:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;path</span> <span class="na">stroke=</span><span class="s">&quot;0&quot;</span> <span class="na">fill=</span><span class="s">&quot;1&quot;</span> <span class="na">gradient=</span><span class="s">&quot;linear&quot;</span> <span class="na">pen=</span><span class="s">&quot;3&quot;</span><span class="nt">&gt;</span>
+  50 50 m 350 50 l 350 150 l 50 150 l h
+<span class="nt">&lt;/path&gt;</span>
+</pre></div>
+</div>
+<p>it will look like this:</p>
+<img alt="_images/lingrad1.svg" class="align-center" src="_images/lingrad1.svg" /><p>A radial gradient looks like this:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;gradient</span> <span class="na">name=</span><span class="s">&quot;radial&quot;</span> <span class="na">type=</span><span class="s">&quot;radial&quot;</span> <span class="na">extend=</span><span class="s">&quot;yes&quot;</span>
+          <span class="na">coords=</span><span class="s">&quot;200 100 0 200 100 150&quot;</span><span class="nt">&gt;</span>
+  <span class="nt">&lt;stop</span> <span class="na">offset=</span><span class="s">&quot;0&quot;</span> <span class="na">color=</span><span class="s">&quot;1 0 0&quot;</span><span class="nt">/&gt;</span>
+  <span class="nt">&lt;stop</span> <span class="na">offset=</span><span class="s">&quot;0.5&quot;</span> <span class="na">color=</span><span class="s">&quot;0 0 1&quot;</span><span class="nt">/&gt;</span>
+  <span class="nt">&lt;stop</span> <span class="na">offset=</span><span class="s">&quot;1&quot;</span> <span class="na">color=</span><span class="s">&quot;1 0 0&quot;</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/gradient&gt;</span>
+</pre></div>
+</div>
+<p>It will look like this:</p>
+<img alt="_images/radgrad1.svg" class="align-center" src="_images/radgrad1.svg" /><p>A common use of radial gradients is to define glassy balls like this:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;gradient</span> <span class="na">name=</span><span class="s">&quot;ball&quot;</span> <span class="na">type=</span><span class="s">&quot;radial&quot;</span> <span class="na">coords=</span><span class="s">&quot;-4 10 2 0 0 18&quot;</span><span class="nt">&gt;</span>
+  <span class="nt">&lt;stop</span> <span class="na">offset=</span><span class="s">&quot;0&quot;</span> <span class="na">color=</span><span class="s">&quot;1 1 1&quot;</span><span class="nt">/&gt;</span>
+  <span class="nt">&lt;stop</span> <span class="na">offset=</span><span class="s">&quot;1&quot;</span> <span class="na">color=</span><span class="s">&quot;0 0 1&quot;</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/gradient&gt;</span>
+</pre></div>
+</div>
+<p>Note that the gradient is centered at <em>0 0</em>, so it needs to be
+moved to the location where it is used:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;path</span> <span class="na">matrix=</span><span class="s">&quot;3 0 0 3 100 100&quot;</span> <span class="na">fill=</span><span class="s">&quot;1&quot;</span> <span class="na">gradient=</span><span class="s">&quot;ball&quot;</span><span class="nt">&gt;</span>
+  18 0 0 18 0 0 e
+<span class="nt">&lt;/path&gt;</span>
+</pre></div>
+</div>
+<img alt="_images/radgrad2.svg" class="align-center" src="_images/radgrad2.svg" /><p>Normally, you would define a symbol looking like a glassy ball in your
+style sheet:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;ipestyle&gt;</span>
+  <span class="nt">&lt;gradient</span> <span class="na">name=</span><span class="s">&quot;ball&quot;</span> <span class="na">type=</span><span class="s">&quot;radial&quot;</span> <span class="na">coords=</span><span class="s">&quot;-4 10 2 0 0 18&quot;</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;stop</span> <span class="na">offset=</span><span class="s">&quot;0&quot;</span> <span class="na">color=</span><span class="s">&quot;1 1 1&quot;</span><span class="nt">/&gt;</span>
+    <span class="nt">&lt;stop</span> <span class="na">offset=</span><span class="s">&quot;1&quot;</span> <span class="na">color=</span><span class="s">&quot;0 0 1&quot;</span><span class="nt">/&gt;</span>
+  <span class="nt">&lt;/gradient&gt;</span>
+  <span class="nt">&lt;symbol</span> <span class="na">name=</span><span class="s">&quot;ball(x)&quot;</span> <span class="na">transformations=</span><span class="s">&quot;translations&quot;</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;path</span> <span class="na">fill=</span><span class="s">&quot;1&quot;</span> <span class="na">gradient=</span><span class="s">&quot;ball&quot;</span><span class="nt">&gt;</span> 18 0 0 18 0 0 e <span class="nt">&lt;/path&gt;</span>
+  <span class="nt">&lt;/symbol&gt;</span>
+<span class="nt">&lt;/ipestyle&gt;</span>
+</pre></div>
+</div>
+<p>The glassy ball can then be used in the document using the <em>Use
+symbol</em> ipelet.  Note that <code class="docutils literal notranslate"><span class="pre">transformations=&quot;translations&quot;</span></code> ensures
+that stretching your drawing does not change the glassy ball.  Adding
+the <code class="docutils literal notranslate"><span class="pre">(x)</span></code> suffix to the symbol name allows you to resize the glassy
+ball by changing the symbol size from the properties (the same
+selector used to change the mark size).</p>
+<div class="section" id="automatic-gradient-placement">
+<span id="id2"></span><h3>Automatic gradient placement<a class="headerlink" href="#automatic-gradient-placement" title="Permalink to this headline">¶</a></h3>
+<p>Positioning an axial or radial gradient on a path
+object normally requires you to design the path in the gradient’s own
+coordinate system, and then move it into place with a <code class="docutils literal notranslate"><span class="pre">matrix</span></code>
+attribute.  For <em>axial</em> gradients, there is a simpler alternative: if
+the name of the gradient ends with <code class="docutils literal notranslate"><span class="pre">&#64;</span></code>, its two endpoints are placed
+automatically, based on the geometry of the path object it is used
+on — both for (fill) gradients and for stroke gradients.</p>
+<p>This can be used, for instance, to draw the edges of a graph with a
+color that fades from one endpoint to the other, say blue at the tail
+and red at the head of each edge.  With a stroke gradient whose
+name ends in <code class="docutils literal notranslate"><span class="pre">&#64;</span></code>, you can simply draw each edge as an ordinary
+polyline or curve and apply the same gradient to all of them — Ipe
+places the gradient along each edge automatically, tail to head,
+whatever its position, length, or direction.</p>
+<ul class="simple">
+<li><p>If the path’s first subpath is an open curve (that is, not closed,
+and not an ellipse or closed B-spline), the two endpoints of the
+gradient are placed on the start and end point of that subpath.
+This is the case in the graph edge example.</p></li>
+<li><p>Otherwise, the two endpoints are placed on two corners of the
+path’s bounding box: if the gradient’s own <code class="docutils literal notranslate"><span class="pre">coords</span></code> are
+horizontal, on the bottom-left and bottom-right corner; if they are
+vertical, on the bottom-left and top-left corner; and otherwise
+(for a diagonal gradient), on the bottom-left and top-right corner.</p></li>
+</ul>
+<p>This placement is computed from the path’s own coordinates, before
+its <code class="docutils literal notranslate"><span class="pre">matrix</span></code> attribute is applied, so you can freely move, scale, or
+rotate the path object afterwards — the gradient moves along with
+it, rather than staying fixed in the page.</p>
+<p>For example, this style sheet gradient:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;gradient</span> <span class="na">name=</span><span class="s">&quot;fade@&quot;</span> <span class="na">type=</span><span class="s">&quot;axial&quot;</span> <span class="na">coords=</span><span class="s">&quot;0 0 100 0&quot;</span><span class="nt">&gt;</span>
+  <span class="nt">&lt;stop</span> <span class="na">offset=</span><span class="s">&quot;0&quot;</span> <span class="na">color=</span><span class="s">&quot;0 0 1&quot;</span><span class="nt">/&gt;</span>
+  <span class="nt">&lt;stop</span> <span class="na">offset=</span><span class="s">&quot;1&quot;</span> <span class="na">color=</span><span class="s">&quot;1 0 0&quot;</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/gradient&gt;</span>
+</pre></div>
+</div>
+<p>used as the stroke of a graph edge:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;path</span> <span class="na">stroke=</span><span class="s">&quot;0&quot;</span> <span class="na">pen=</span><span class="s">&quot;fat&quot;</span> <span class="na">stroke-gradient=</span><span class="s">&quot;fade@&quot;</span><span class="nt">&gt;</span>
+  120 540 m 260 490 l
+<span class="nt">&lt;/path&gt;</span>
+</pre></div>
+</div>
+<p>will stroke the edge in blue at <em>120 540</em> and in red at <em>260 490</em>,
+regardless of the actual length or direction of the segment — and
+the same gradient attribute can simply be copied to every edge in the
+graph.  Used instead as the <code class="docutils literal notranslate"><span class="pre">gradient</span></code> of a closed path, such as a
+rectangle:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;path</span> <span class="na">matrix=</span><span class="s">&quot;1 0 0 1 100 100&quot;</span> <span class="na">fill=</span><span class="s">&quot;1&quot;</span> <span class="na">gradient=</span><span class="s">&quot;fade@&quot;</span><span class="nt">&gt;</span>
+  0 0 m 80 0 l 80 40 l 0 40 l h
+<span class="nt">&lt;/path&gt;</span>
+</pre></div>
+</div>
+<p>it shades the rectangle from blue at the left to red at the right,
+regardless of the rectangle’s actual size, and will keep doing so if
+you later resize, move, or rotate it.</p>
+</div>
+</div>
 <div class="section" id="more-about-stylesheets">
 <h2>More about stylesheets<a class="headerlink" href="#more-about-stylesheets" title="Permalink to this headline">¶</a></h2>
-<div class="section" id="paper-size">
-<h3>Paper size<a class="headerlink" href="#paper-size" title="Permalink to this headline">¶</a></h3>
 <p>The style sheet is also responsible for determining the paper and
 frame size.  Ipe’s default paper size is the ISO standard A4.  If you
 wish to use letter size paper instead, include this style sheet:</p>
@@ -255,9 +395,6 @@ wish to use letter size paper instead, include this style sheet:</p>
 <span class="o">&lt;/</span><span class="n">ipestyle</span><span class="o">&gt;</span>
 </pre></div>
 </div>
-</div>
-<div class="section" id="latex-preamble">
-<h3>Latex preamble.<a class="headerlink" href="#latex-preamble" title="Permalink to this headline">¶</a></h3>
 <p>Stylesheets can also define a piece of LaTeX-preamble for your
 document.  When your text objects are processed by LaTeX, the
 preamble used consists of the pieces on the style sheet cascade, from
@@ -265,7 +402,6 @@ bottom to top, followed by the preamble set for the document itself.</p>
 <p>Note that when putting LaTeX code in your style sheet, you have to
 escape the characters that are special in XML.  For instance, for
 <code class="docutils literal notranslate"><span class="pre">&lt;</span></code> you would have to write <code class="docutils literal notranslate"><span class="pre">&amp;lt;</span></code>.</p>
-</div>
 </div>
 </div>
 
@@ -282,11 +418,11 @@ escape the characters that are special in XML.  For instance, for
 <li><a class="reference internal" href="#stylesheet-theory">Stylesheet theory</a></li>
 <li><a class="reference internal" href="#symbols">Symbols</a></li>
 <li><a class="reference internal" href="#decorations">Decorations</a></li>
-<li><a class="reference internal" href="#more-about-stylesheets">More about stylesheets</a><ul>
-<li><a class="reference internal" href="#paper-size">Paper size</a></li>
-<li><a class="reference internal" href="#latex-preamble">Latex preamble.</a></li>
+<li><a class="reference internal" href="#gradient-patterns">Gradient patterns</a><ul>
+<li><a class="reference internal" href="#automatic-gradient-placement">Automatic gradient placement</a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#more-about-stylesheets">More about stylesheets</a></li>
 </ul>
 </li>
 </ul>
