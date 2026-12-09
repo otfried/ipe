@@ -388,26 +388,31 @@ void Painter::setTiling(Attribute tiling) {
 }
 
 //! Set gradient fill.
-/*! If \a grad is not \c normal, resets the tiling pattern.  The current
-  transformation matrix() is recorded as the coordinate system in which
-  \a grad's own coordinates are expressed (this may later be overridden
-  by setFill(), if it resolves a "sym-x" color with its own gradient). */
-void Painter::setGradient(Attribute grad) {
+/*! If \a grad is not \c normal, resets the tiling pattern.  \a placement
+  maps the gradient's own coordinates (its iV, radii, etc.) to this path's
+  local coordinate system (normally the gradient's own matrix, as set in
+  the style sheet).  Combined with the current transformation matrix(),
+  this gives the matrix mapping the gradient's coordinates directly to
+  device space (this may later be overridden by setFill(), if it resolves
+  a "sym-x" color with its own gradient). */
+void Painter::setGradient(Attribute grad, const Matrix & placement) {
     assert(!iInPath);
     iState.back().iGradient = grad;
-    iState.back().iGradientMatrix = matrix();
+    iState.back().iGradientMatrix = matrix() * placement;
     if (!grad.isNormal()) iState.back().iTiling = Attribute::NORMAL();
 }
 
 //! Set gradient stroke.
-/*! The current transformation matrix() is recorded as the coordinate
-  system in which \a grad's own coordinates are expressed (this may later
-  be overridden by setStroke(), if it resolves a "sym-x" color with its
-  own gradient). */
-void Painter::setStrokeGradient(Attribute grad) {
+/*! \a placement maps the gradient's own coordinates (its iV, radii, etc.)
+  to this path's local coordinate system (normally the gradient's own
+  matrix, as set in the style sheet).  Combined with the current
+  transformation matrix(), this gives the matrix mapping the gradient's
+  coordinates directly to device space (this may later be overridden by
+  setStroke(), if it resolves a "sym-x" color with its own gradient). */
+void Painter::setStrokeGradient(Attribute grad, const Matrix & placement) {
     assert(!iInPath);
     iState.back().iStrokeGradient = grad;
-    iState.back().iStrokeGradientMatrix = matrix();
+    iState.back().iStrokeGradientMatrix = matrix() * placement;
 }
 
 //! Set symbol stroke color, resolving symbolic color.

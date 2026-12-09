@@ -1,5 +1,5 @@
 ----------------------------------------------------------------------
--- symbols ipelet
+-- symbols and gradients ipelet
 ----------------------------------------------------------------------
 --[[
 
@@ -28,14 +28,14 @@
 
 --]]
 
-label = "Symbols"
+label = "Symbols and gradients"
 
 category = "Styles"
 
 revertOriginal = _G.revertOriginal
 
 about = [[
-Functions for creating, using, and editing symbols.
+Functions for creating, using, and editing symbols and gradients.
 
 This ipelet is part of Ipe.
 ]]
@@ -273,6 +273,125 @@ end
 
 ----------------------------------------------------------------------
 
+-- Return the stroke color of 'obj', resolving a symbolic color if needed.
+local function gradient_stroke_color(model, obj)
+  local c = model.doc:sheets():find("color", obj:get("stroke"))
+  return string.format("%.6g %.6g %.6g", c.r, c.g, c.b)
+end
+
+-- Return the position of a mark (reference object), in page coordinates.
+local function gradient_mark_position(obj)
+  return obj:matrix() * obj:position()
+end
+
+-- Return the center and radius of a path object that is a single circle,
+-- in page coordinates, or nil if the path isn't a circle.
+local function gradient_circle_center_radius(obj)
+  local shape = obj:shape()
+  if #shape ~= 1 or shape[1].type ~= "ellipse" then return nil end
+  local m = obj:matrix() * shape[1][1]
+  local center = m:translation()
+  local radius = (m * V(1, 0) - center):len()
+  return center, radius
+end
+
+-- Create an axial or radial gradient from the stroke colors and the
+-- geometry of the two selected objects: two marks (reference objects)
+-- give an axial gradient between their positions, and two circles (path
+-- objects whose shape is a single ellipse) give a radial gradient between
+-- their boundaries.
+function create_gradient(model, num)
+  local p = model:page()
+  local objs = {}
+  for i, obj, sel, layer in p:objects() do
+    if sel then objs[#objs + 1] = obj end
+  end
+  if #objs ~= 2 then
+    model.ui:explain("you need to select exactly two circles or two marks")
+    return
+  end
+
+  local type1, type2 = objs[1]:type(), objs[2]:type()
+  local gtype, coords
+  if type1 == "reference" and type2 == "reference" then
+    local p1 = gradient_mark_position(objs[1])
+    local p2 = gradient_mark_position(objs[2])
+    gtype = "axial"
+    coords = string.format("%.6g %.6g %.6g %.6g", p1.x, p1.y, p2.x, p2.y)
+  elseif type1 == "path" and type2 == "path" then
+    local c1, r1 = gradient_circle_center_radius(objs[1])
+    local c2, r2 = gradient_circle_center_radius(objs[2])
+    if not c1 or not c2 then
+      model.ui:explain("the two selected paths are not circles")
+      return
+    end
+    gtype = "radial"
+    coords = string.format("%.6g %.6g %.6g %.6g %.6g %.6g",
+			   c1.x, c1.y, r1, c2.x, c2.y, r2)
+  else
+    model.ui:explain("select exactly two circles (for a radial gradient), " ..
+		      "or two marks (for an axial gradient)")
+    return
+  end
+
+  local col1 = gradient_stroke_color(model, objs[1])
+  local col2 = gradient_stroke_color(model, objs[2])
+
+  local str = model:getString("Enter name of new gradient")
+  if not str or str:match("^%s*$") then return end
+  local name = str:match("^%s*(%S+)%s*$")
+  if not name then
+    model.ui:explain("gradient name must not contain spaces")
+    return
+  end
+  if model.doc:sheets():has("gradient", name) then
+    local r = ipeui.messageBox(model.ui:win(), "question",
+			       "Gradient '" .. name .. "' already exists",
+			       "Do you want to proceed?",
+			       "okcancel")
+    if r <= 0 then return end
+  end
+
+  local xml = string.format(
+    '<ipestyle><gradient name="%s" type="%s" extend="yes" coords="%s">' ..
+    '<stop offset="0" color="%s"/><stop offset="1" color="%s"/>' ..
+    '</gradient></ipestyle>', name, gtype, coords, col1, col2)
+  local temp = assert(ipe.Sheet(nil, xml))
+
+  if num == 8 then -- new stylesheet
+    local sheet = ipe.Sheet()
+    sheet:addFrom(temp, "gradient", name)
+    local t = { label = methods[num].label,
+		sheet = sheet,
+	      }
+    t.redo = function (t, doc)
+	       doc:sheets():insert(1, t.sheet:clone())
+	     end
+    t.undo = function (t, doc)
+	       doc:sheets():remove(1)
+	     end
+    model:register(t)
+  else  -- top stylesheet
+    local sheet = model.doc:sheets():sheet(1)
+    local t = { label = methods[num].label,
+		original = sheet:clone(),
+		final = sheet:clone(),
+	      }
+    t.final:addFrom(temp, "gradient", name)
+    t.redo = function (t, doc)
+	       doc:sheets():remove(1)
+	       doc:sheets():insert(1, t.final:clone())
+	     end
+    t.undo = function (t, doc)
+	       doc:sheets():remove(1)
+	       doc:sheets():insert(1, t.original:clone())
+	     end
+    model:register(t)
+  end
+end
+
+----------------------------------------------------------------------
+
 function show_symbols(model)
   local s = model.doc:sheets():allNames("symbol")
   local symbolsByGroup = {}
@@ -352,6 +471,8 @@ methods = {
   { label = "clone symbol", run = use_symbol },
   { label = "select current symbol", run = select_current_symbol },
   { label = "show symbols", run = show_symbols },
+  { label = "create gradient (in new style sheet)", run = create_gradient },
+  { label = "create gradient (in top style sheet)", run = create_gradient },
 }
 
 ----------------------------------------------------------------------

@@ -412,7 +412,9 @@ void CairoPainter::setGradientPattern(const Gradient * g, double opacity,
 	    stop.color.iBlue.toDouble(), opacity * stop.opacity);
     }
 
-    const Matrix & m0 = (ctm * g->iMatrix).inverse();
+    // ctm already maps the gradient's own coordinates (g->iV, g->iRadius)
+    // directly to device space (see Painter::setGradient/setStrokeGradient).
+    const Matrix & m0 = ctm.inverse();
     cairo_matrix_t m;
     cairoMatrix(m, m0);
     cairo_pattern_set_matrix(p, &m);

@@ -129,6 +129,7 @@ private:
     explicit Path(const XmlAttributes & attr);
     void init(const AllAttributes & attr, bool withArrows);
     void makeArrowData();
+    Matrix gradientPlacement(const Painter & painter, Attribute grad) const;
 
 private:
     TPathMode iPathMode : 2;

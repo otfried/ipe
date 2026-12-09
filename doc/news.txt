@@ -2,6 +2,12 @@
 
 Ipe 7.3.2 (unreleased)
 
+ * Create new gradients using the "Symbols and gradients" ipelet.
+   Automatic gradient placement makes it much easier to use gradients,
+   for instance to shade graph edges from tail to head.
+   Stroke gradient can now actually be set on stroked paths, and
+   arrows are rendered with the stroke gradient as well (#630).
+
  * Fix pasting pages and copied objects on macOS, GTK, and the Web Edition.
    Pasting a page without Ipe page data now shows a warning. Thanks
    Dmitriy! (bug #633)
@@ -10,9 +16,6 @@ Ipe 7.3.2 (unreleased)
 
  * Fix crashes happening for text objects inside groups and symbols
    (bugs #638 and #639).
-
- * Stroke gradient can now actually be set on stroked paths, and
-   arrows are rendered with the stroke gradient as well (bug #630).
 
  * Fix crash when undoing "rename layer" (bug #641).
 

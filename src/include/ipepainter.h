@@ -121,8 +121,8 @@ public:
     void setOpacity(Attribute opaq);
     void setStrokeOpacity(Attribute opaq);
     void setTiling(Attribute til);
-    void setGradient(Attribute grad);
-    void setStrokeGradient(Attribute grad);
+    void setGradient(Attribute grad, const Matrix & placement);
+    void setStrokeGradient(Attribute grad, const Matrix & placement);
     void setSymGradient(Attribute grad, const Matrix & m);
     void setSymStrokeGradient(Attribute grad, const Matrix & m);
 
@@ -161,9 +161,11 @@ public:
     inline Attribute gradient() const { return iState.back().iGradient; }
     //! Return current gradient stroke.
     inline Attribute strokeGradient() const { return iState.back().iStrokeGradient; }
-    //! Return the coordinate system in which the current gradient fill is expressed.
+    //! Return the matrix mapping the current gradient fill's own coordinates
+    //! (its iV, radii, etc.) directly to device space.
     inline const Matrix & gradientMatrix() const { return iState.back().iGradientMatrix; }
-    //! Return the coordinate system in which the current gradient stroke is expressed.
+    //! Return the matrix mapping the current gradient stroke's own
+    //! coordinates (its iV, radii, etc.) directly to device space.
     inline const Matrix & strokeGradientMatrix() const {
 	return iState.back().iStrokeGradientMatrix;
     }

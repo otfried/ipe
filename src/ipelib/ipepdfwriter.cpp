@@ -156,7 +156,9 @@ static bool gradientHasAlpha(const Gradient * g) {
 int PdfPainter::gradientPattern(Attribute grad, const Matrix & m) {
     const Gradient * g = iCascade->findGradient(grad);
     if (!g) return -1;
-    GradientUse use{grad.index(), m * g->iMatrix, gradientHasAlpha(g)};
+    // m already maps the gradient's own coordinates (g->iV, g->iRadius)
+    // directly to device space (see Painter::setGradient/setStrokeGradient).
+    GradientUse use{grad.index(), m, gradientHasAlpha(g)};
     for (int i = 0; i < size(iGradientUses); ++i) {
 	if (iGradientUses[i].gradient == use.gradient
 	    && iGradientUses[i].matrix == use.matrix)

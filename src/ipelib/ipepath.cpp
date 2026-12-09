@@ -277,6 +277,55 @@ void segmentPoint(const CurveSegment & seg, const Matrix & m, double s, double l
     }
 }
 
+// Determine the two points (in the path's own untransformed coordinates)
+// on which to place an automatic axial gradient: the start and end of the
+// first subpath, if that is an open curve; otherwise (including closed
+// curves, ellipses, and closed splines), two corners of the shape's fast
+// bounding box, chosen according to the direction \a dir of the
+// gradient's own axis.  Returns false if no sensible placement could be
+// determined (e.g. an empty shape).
+bool autoGradientEndpoints(const Shape & shape, const Vector & dir, Vector & A,
+			   Vector & B) {
+    const Curve * curve = (shape.countSubPaths() > 0 && !shape.subPath(0)->closed())
+			      ? shape.subPath(0)->asCurve()
+			      : nullptr;
+    if (curve) {
+	A = curve->segment(0).cp(0);
+	B = curve->segment(-1).last();
+	return true;
+    }
+    Rect box;
+    shape.addToBBox(box, Matrix(), true);
+    if (box.isEmpty()) return false;
+    if (dir.y == 0.0) {
+	A = box.bottomLeft();
+	B = box.bottomRight();
+    } else if (dir.x == 0.0) {
+	A = box.bottomLeft();
+	B = box.topLeft();
+    } else {
+	A = box.bottomLeft();
+	B = box.topRight();
+    }
+    return true;
+}
+
+// Matrix mapping a to A and b to B, as a similarity transform (rotation
+// plus uniform scaling).  Returns false if either segment is degenerate
+// (zero length), in which case the map would not be well-defined.
+bool similarityMatrix(const Vector & a, const Vector & b, const Vector & A,
+		      const Vector & B, Matrix & m) {
+    Vector u = b - a;
+    Vector v = B - A;
+    double denom = u.sqLen();
+    if (denom == 0.0 || v.sqLen() == 0.0) return false;
+    double p = (v.x * u.x + v.y * u.y) / denom;
+    double q = (v.y * u.x - v.x * u.y) / denom;
+    Linear lin(p, q, -q, p);
+    m = Matrix(lin, A - lin * a);
+    return true;
+}
+
 } // namespace
 
 //! Compute the arrow information.
@@ -480,6 +529,34 @@ void Path::setShape(const Shape & shape) {
     makeArrowData();
 }
 
+//! Determine the matrix mapping \a grad's own coordinates (its iV, radii,
+//! etc.) to this path's local (pre-matrix()) coordinate system.
+/*! Normally, this is just the gradient's own matrix, as set in the style
+  sheet.  But if the gradient is axial and its name ends with '@', its
+  endpoints are placed automatically on this path's own geometry (see
+  autoGradientEndpoints()), rather than using the style sheet matrix.
+  Computing the placement from the shape's own untransformed coordinates
+  (rather than from painter.matrix(), which includes the object's own
+  placement matrix()) means that rotating or scaling the path object later
+  does not change the placement relative to the path: the gradient moves
+  along with the path, as expected. */
+Matrix Path::gradientPlacement(const Painter & painter, Attribute grad) const {
+    if (grad.isNormal()) return Matrix();
+    const Gradient * g = painter.cascade()->findGradient(grad);
+    if (!g) return Matrix();
+    if (g->iType == Gradient::EAxial) {
+	String name = grad.string();
+	if (!name.empty() && name[name.size() - 1] == '@') {
+	    Vector a, b;
+	    Matrix m;
+	    if (autoGradientEndpoints(iShape, g->iV[1] - g->iV[0], a, b)
+		&& similarityMatrix(g->iV[0], g->iV[1], a, b, m))
+		return m;
+	}
+    }
+    return g->iMatrix;
+}
+
 void Path::draw(Painter & painter) const {
     painter.push();
     // Establish the final coordinate system first: the gradient attributes
@@ -489,7 +566,8 @@ void Path::draw(Painter & painter) const {
     painter.transform(matrix());
     painter.untransform(transformations());
     if (iPathMode <= EStrokedAndFilled) {
-	painter.setStrokeGradient(iStrokeGradient);
+	painter.setStrokeGradient(iStrokeGradient,
+				  gradientPlacement(painter, iStrokeGradient));
 	painter.setStroke(iStroke);
 	painter.setDashStyle(iDashStyle);
 	painter.setPen(iPen);
@@ -497,7 +575,7 @@ void Path::draw(Painter & painter) const {
 	painter.setLineJoin(lineJoin());
     }
     if (iPathMode >= EStrokedAndFilled) {
-	painter.setGradient(iGradient);
+	painter.setGradient(iGradient, gradientPlacement(painter, iGradient));
 	painter.setFill(iFill);
 	painter.setFillRule(fillRule());
 	painter.setTiling(iTiling);
@@ -513,7 +591,7 @@ void Path::draw(Painter & painter) const {
 	// Draw arrows
 	if (iPathMode == EFilledOnly) {
 	    painter.setStroke(iFill);
-	    painter.setStrokeGradient(iGradient);
+	    painter.setStrokeGradient(iGradient, gradientPlacement(painter, iGradient));
 	    painter.setPen(iPen);
 	    painter.setLineCap(lineCap());
 	    painter.setLineJoin(lineJoin());
