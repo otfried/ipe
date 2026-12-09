@@ -1,7 +1,7 @@
 {
   "name": "ipe-web",
   "private": true,
-  "version": "7.3.1",
+  "version": "7.3.2",
   "type": "module",
   "scripts": {
     "serve": "vite",

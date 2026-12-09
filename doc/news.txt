@@ -1,6 +1,6 @@
 ----------------------------------------------------------------------
 
-Ipe 7.3.2 (unreleased)
+Ipe 7.3.2 (2026-12-09)
 
  * Create new gradients using the "Symbols and gradients" ipelet.
    Automatic gradient placement makes it much easier to use gradients,

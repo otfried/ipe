@@ -865,7 +865,7 @@ export class IpeUi {
 					const response = await fetch(url, {
 						method: "POST",
 						headers: {
-							"User-Agent": "Ipe 7.3.1",
+							"User-Agent": `Ipe ${this.version.version}`,
 						},
 						body: form,
 					});

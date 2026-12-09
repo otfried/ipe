@@ -60,7 +60,7 @@ constexpr double IPE_PI = 3.14159265358979323846;
 
 //! Ipelib version.
 /*! \ingroup base */
-const int IPELIB_VERSION = 70301;
+const int IPELIB_VERSION = 70302;
 
 //! Oldest readable file format version.
 /*! \ingroup base */
