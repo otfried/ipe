@@ -4,7 +4,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
   <head>
     <meta charset="utf-8" />
-    <title>The Ipe file format &#8212; Ipe 7.3.1 documentation</title>
+    <title>The Ipe file format &#8212; Ipe 7.3.2 documentation</title>
     <link rel="stylesheet" href="_static/pyramid.css" type="text/css" />
     <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
     <script id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
@@ -37,7 +37,7 @@
         <li class="right" >
           <a href="82_ipelets.html" title="Scripts and ipelets"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">Ipe 7.3.1 documentation</a> &#187;</li> 
+        <li class="nav-item nav-item-0"><a href="index.html">Ipe 7.3.2 documentation</a> &#187;</li> 
       </ul>
     </div>  
 
@@ -354,6 +354,16 @@ default is no pinning.</p>
 <dt><code class="docutils literal notranslate"><span class="pre">transformations</span></code> (optional)</dt><dd><p>This attribute determines how
 objects can be deformed by transformations. Possible values are
 <em>affine</em> (the default), <em>rigid</em>, and <em>translations</em>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">variant</span></code> (optional)</dt><dd><p>The name of a document variant (see the <code class="docutils literal notranslate"><span class="pre">&lt;variant&gt;</span></code> style element).
+The object is displayed only when this variant is the current one.
+Objects without a <code class="docutils literal notranslate"><span class="pre">variant</span></code> attribute are shown in all variants.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">animate</span></code> (optional)</dt><dd><p>A name used to animate the object between consecutive views in
+HTML/JS presentations.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">custom</span></code> (optional)</dt><dd><p>A free-use string associated with the object.  Ipe makes no use of
+it, it is intended for scripts and ipelets.</p>
 </dd>
 </dl>
 </div>
@@ -796,7 +806,7 @@ opaque.</p>
 <dl class="simple">
 <dt><code class="docutils literal notranslate"><span class="pre">name</span></code> (required)</dt><dd><p>The symbolic name (to be used in the <code class="docutils literal notranslate"><span class="pre">gradient</span></code> attribute of <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> elements).</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">type</span></code> (required)</dt><dd><p>Possible values are <code class="docutils literal notranslate"><span class="pre">axial</span></code> and <code class="docutils literal notranslate"><span class="pre">radial</span></code>.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">type</span></code> (optional)</dt><dd><p>Possible values are <code class="docutils literal notranslate"><span class="pre">axial</span></code> (the default) and <code class="docutils literal notranslate"><span class="pre">radial</span></code>.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">extend</span></code> (optional)</dt><dd><p><code class="docutils literal notranslate"><span class="pre">yes</span></code> or <code class="docutils literal notranslate"><span class="pre">no</span></code> (the default).
 Indicates whether the gradient is extended beyond the boundaries.</p>
@@ -1014,7 +1024,7 @@ select the variant, the value is only for documentation.</p>
         <li class="right" >
           <a href="82_ipelets.html" title="Scripts and ipelets"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">Ipe 7.3.1 documentation</a> &#187;</li> 
+        <li class="nav-item nav-item-0"><a href="index.html">Ipe 7.3.2 documentation</a> &#187;</li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">
