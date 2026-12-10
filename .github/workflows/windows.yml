@@ -1,6 +1,15 @@
 name: Build Ipe for Windows
 on:
-  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/windows.yml'
+      - 'src/**'
+      - '!src/ipe-vscode/**'
+      - '!src/ipe-web/**'
+      - '!src/**/*_cocoa.*'
+      - '!src/**/*_qt.*'
+      - '!src/**/*_gtk.*'
+      - '!src/**/*_js.*'
 jobs:
   Build:
     runs-on: ubuntu-latest

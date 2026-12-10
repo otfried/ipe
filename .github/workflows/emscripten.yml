@@ -1,6 +1,14 @@
 name: Build Ipe Web
 on:
-  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/emscripten.yml'
+      - 'src/**'
+      - '!src/ipe-vscode/**'
+      - '!src/**/*_cocoa.*'
+      - '!src/**/*_win.*'
+      - '!src/**/*_qt.*'
+      - '!src/**/*_gtk.*'
 jobs:
   Build:
     runs-on: ubuntu-latest
