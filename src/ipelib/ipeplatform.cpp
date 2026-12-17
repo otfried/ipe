@@ -107,7 +107,6 @@ locale_t ipeLocale;
 #endif
 
 #ifdef IPEWASM
-inline bool usePreloader() { return getenv("IPEPRELOADER") != nullptr; }
 inline bool useJSLatex() { return getenv("IPEJSLATEX") != nullptr; }
 #endif
 
@@ -436,16 +435,7 @@ String Platform::latexPath() {
 //! Determine whether file exists.
 bool Platform::fileExists(String fname) {
     std::error_code error;
-
-#if defined(IPEWASM)
-    if (!usePreloader() || fname.hasPrefix("/tmp") || fname.hasPrefix("/opt/ipe"))
-	return fs::exists(fs::path(fname.s8()), error);
-    emscripten::val fileExistsCache =
-	emscripten::val::global("window")["ipeui"]["fileExistsCache"];
-    return !fileExistsCache[fname.z()].isUndefined();
-#else
     return fs::exists(fs::path(fname.s8()), error);
-#endif
 }
 
 //! Read entire file into string.
@@ -640,26 +630,6 @@ String::String(const wchar_t * wbuf) {
 }
 #endif
 
-#ifdef IPEWASM
-FILE * Platform::fopen(const char * fname, const char * mode) {
-    if (!usePreloader() || !strncmp(fname, "/tmp", 4) || !strncmp(fname, "/opt/ipe", 8))
-	return ::fopen(fname, mode);
-    emscripten::val preloadCache =
-	emscripten::val::global("window")["ipeui"]["preloadCache"];
-    emscripten::val s = preloadCache[fname];
-    if (!s.isUndefined()) {
-	std::string t = s.as<std::string>();
-	return ::fopen(t.c_str(), mode);
-    } else if (mode[0] == 'w') {
-	char tmpname[] = "/tmp/ipeXXXXXX";
-	int fd = ::mkstemp(tmpname);
-	if (fd < 0) return nullptr;
-	preloadCache.set(fname, tmpname);
-	return ::fdopen(fd, mode);
-    } else
-	return nullptr;
-}
-#else
 FILE * Platform::fopen(const char * fname, const char * mode) {
     fs::path path{reinterpret_cast<const char8_t *>(fname)};
 #ifdef _WIN32
@@ -669,7 +639,6 @@ FILE * Platform::fopen(const char * fname, const char * mode) {
     return std::fopen(path.c_str(), mode);
 #endif
 }
-#endif
 
 // package Latex source as a tarball to send to online Latex conversion
 String Platform::createTarball(String tex) {

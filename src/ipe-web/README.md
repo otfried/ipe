@@ -87,35 +87,3 @@ The considerations about the event loop and Lua protected calls from
 the web edition apply here as well.
 
 
-## Ipe Electron
-
-Electron is a technology that packages a browser together with a web
-application, so it appears like a desktop application.  Quite similar
-to the VS Code extension (well, VS Code itself is an Electron
-application), the UI and the web assembly runs in a sandboxed webview,
-that needs to communicate with a Node-based host that has access to
-the file system and can run child processes.
-
-For the Electron edition, I made a different design choice: the web
-assembly code actually believes it sees the entire file system and
-uses actual file names.  This was done to make the file names
-displayed inside Ipe correct.
-
-So Ipe and Lua code can actually call
-`fopen('/home/random-user/long-path/document.ipe')`, but behind the
-scenes in Ipelib, a file `/tmp/XXXXXX` will actually be opened.  The
-association between real filenames and these internal names is stored
-in the `preloadCache`, and the methods `preloadFile` and `persistFile`
-are used to synchronize internal and real files.
-
-The two different mechanisms for the VS Code and the Electron edition
-were based on the fact that in Electron, it is the `IpeUi` that
-controls all file operations.  I'd rather not have to maintain these
-two mechanisms in the future.
-
-I haven't decided if I want to continue maintaining the Electron
-edition (it most likely depends on how well the VS Code extension
-works and if we get Live Sharing to work there).  If we keep this
-edition, I might rewrite it to make it more similar to the VS Code
-version, and get rid of preload/persist.
-

@@ -210,7 +210,7 @@ local function document_images(model, num)
       suffix = suffix + 1
       path = base .. "-" .. suffix .. extension
     end
-    if not image:saveImage(folder .. path) or not model:persistFile(folder .. path) then
+    if not image:saveImage(folder .. path) then
       model:warning("Could not save image", folder .. path)
       return
     end
@@ -235,7 +235,7 @@ local function document_images(model, num)
       return
     end
   end
-  if not doc:save(s, fm, {}, folder) or not model:persistFile(s) then
+  if not doc:save(s, fm, {}, folder) then
     model:warning("File not saved!", "Error saving the document")
     return
   end

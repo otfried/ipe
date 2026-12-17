@@ -35,14 +35,13 @@ interface Layer {
 	snap: "normal" | "never" | "always";
 }
 
-type IpePlatform = "web" | "electron" | "vscode";
+type IpePlatform = "web" | "vscode";
 
 export class IpeUi {
 	readonly ipe: Ipe;
 	modal: Modal;
 	readonly bottomCanvas = get("bottomCanvas") as HTMLCanvasElement;
 	readonly topCanvas = get("topCanvas") as HTMLCanvasElement;
-	readonly preloadCache: { [fname: string]: string } = {};
 	fileExistsCache: { [fname: string]: boolean } = {};
 	readonly actions: { [name: string]: Action };
 	readonly actionState: { [action: string]: boolean } = {
@@ -159,12 +158,6 @@ export class IpeUi {
 			}
 		});
 		window.addEventListener("dragend", clearDropFeedback);
-
-		if (this.platform === "electron") {
-			// allow mainWindow to send "ipeAction" events to the renderer,
-			// without having direct access to the IpeUi.
-			window.ipeBridge?.onAction?.((action: string) => this.action(action));
-		}
 
 		const lb = get("layerbox");
 		Sortable.create(lb, {
@@ -542,11 +535,7 @@ export class IpeUi {
 			"to the continuing development of Ipe.</p>";
 		const build = `<div class="buildInfo">This Ipe is ${this.buildInfo}</div>`;
 		const edition =
-			this.platform === "electron"
-				? "Electron Edition"
-				: this.platform === "vscode"
-					? "VS Code Extension"
-					: "Web Edition";
+			this.platform === "vscode" ? "VS Code Extension" : "Web Edition";
 		this.modal.showBanner(
 			`Ipe ${this.version.version} ${edition}`,
 			`${yearLine}${body}${build}`,
@@ -622,19 +611,15 @@ export class IpeUi {
 	}
 
 	private _setActionStateMark(action: string, checked: boolean) {
-		if (window.ipeBridge?.setMenuCheckmark) {
-			window.ipeBridge?.setMenuCheckmark(action, checked);
-		} else {
-			for (const rootItem of this.mainMenu) {
-				for (const item of rootItem.submenu as MainMenuItemOptions[]) {
-					if (item.id === action) {
-						if (item.type === "radio") {
-							for (const item1 of rootItem.submenu as MainMenuItemOptions[])
-								item1.checked = false;
-						}
-						item.checked = checked;
-						return;
+		for (const rootItem of this.mainMenu) {
+			for (const item of rootItem.submenu as MainMenuItemOptions[]) {
+				if (item.id === action) {
+					if (item.type === "radio") {
+						for (const item1 of rootItem.submenu as MainMenuItemOptions[])
+							item1.checked = false;
 					}
+					item.checked = checked;
+					return;
 				}
 			}
 		}
@@ -657,16 +642,12 @@ export class IpeUi {
 	}
 
 	setupMenu() {
-		if (window.ipeBridge?.menu) {
-			window.ipeBridge.menu(this.mainMenu);
-		} else {
-			for (const m of this.mainMenu) {
-				const tag = m.label!.replace("&", "").toLowerCase();
-				const el = get(`menu-${tag}`) as HTMLButtonElement;
-				el.addEventListener("click", async (e) =>
-					this._mainMenuClicked(e, m.submenu!),
-				);
-			}
+		for (const m of this.mainMenu) {
+			const tag = m.label!.replace("&", "").toLowerCase();
+			const el = get(`menu-${tag}`) as HTMLButtonElement;
+			el.addEventListener("click", async (e) =>
+				this._mainMenuClicked(e, m.submenu!),
+			);
 		}
 	}
 
@@ -713,17 +694,11 @@ export class IpeUi {
 				].includes(name)
 			)
 				return;
-			if (
-				this.platform === "electron" &&
-				["download", "finger_draw", "tablet_hints"].includes(name)
-			)
-				return;
 			if (this.platform === "vscode" && ["export_png", "cut"].includes(name)) {
 				menu.submenu!.pop(); // remove separator
 			}
 			if (
 				(this.platform === "web" && name === "close") ||
-				(this.platform === "electron" && name === "manage_files") ||
 				(this.platform === "vscode" && ["close", "manage_files"].includes(name))
 			) {
 				menu.submenu!.pop(); // remove separator
@@ -769,10 +744,6 @@ export class IpeUi {
 				item.submenu = submenu;
 			}
 		}
-		if (window.ipeBridge?.menu) {
-			// TODO: call setup menu only once, at next event loop iteration
-			this.setupMenu();
-		}
 	}
 
 	async showPopupMenu(
@@ -781,51 +752,9 @@ export class IpeUi {
 		items: PopupItemOptions[],
 		threadRef: number,
 	) {
-		if (window.ipeBridge?.popupMenu)
-			this.resume(await window.ipeBridge.popupMenu(items), threadRef);
-		else
-			this.popupMenu.openPopup(x, y, items, (result) =>
-				this.resume(result, threadRef),
-			);
-	}
-
-	// ------------------------------------------------------------------------------------
-
-	async preloadFile(fname: string, tmpname: string) {
-		if (window.ipeBridge?.loadFile == null)
-			throw Error("preloadFile called in environment without file system");
-		console.log("preloading", fname, tmpname);
-		const data = await window.ipeBridge.loadFile(fname);
-		this.ipe.FS.writeFile(tmpname, data);
-		this.preloadCache[fname] = tmpname;
-		console.log("Preload cache: ", Object.keys(this.preloadCache).join(", "));
-		// this.resume(null, null);
-	}
-
-	async preloadFileExists() {
-		if (window.ipeBridge?.watchFolders == null)
-			throw Error(
-				"preloadFileExists called in environment without file system",
-			);
-		const fnames = await window.ipeBridge.watchFolders();
-		this.fileExistsCache = {};
-		for (const fname of fnames) this.fileExistsCache[fname] = true;
-		console.log(
-			"File-exists cache: ",
-			Object.keys(this.fileExistsCache).join(", "),
+		this.popupMenu.openPopup(x, y, items, (result) =>
+			this.resume(result, threadRef),
 		);
-		// this.resume(null, null);
-	}
-
-	async persistFile(fname: string) {
-		if (window.ipeBridge?.saveFile) {
-			const tmpname = this.preloadCache[fname];
-			if (tmpname == null) throw new Error("Persisting non-existing file.");
-			console.log("persisting", fname, tmpname);
-			const data = this.ipe.FS.readFile(tmpname);
-			await window.ipeBridge.saveFile(fname, data);
-			// this.resume(true, null);
-		}
 	}
 
 	// ------------------------------------------------------------------------------------
@@ -888,12 +817,7 @@ export class IpeUi {
 	}
 
 	async messageBox(options: MessageBoxOptions, threadRef: number) {
-		if (window.ipeBridge?.messageBox != null) {
-			// TODO: add option to use inline messagebox
-			this.resume(await window.ipeBridge.messageBox(options), threadRef);
-		} else {
-			this.modal.messageBox(options, threadRef);
-		}
+		this.modal.messageBox(options, threadRef);
 	}
 
 	explain(msg: string, t: number): boolean {
@@ -923,11 +847,7 @@ export class IpeUi {
 
 	// not used on vscode at all
 	async fileDialog(options: FileDialogOptions, threadRef: number) {
-		if (this.platform === "electron" && window.ipeBridge?.fileDialog) {
-			this.resume(await window.ipeBridge.fileDialog(options), threadRef);
-		} else {
-			this.modal.fileDialog(options, threadRef);
-		}
+		this.modal.fileDialog(options, threadRef);
 	}
 
 	// not used on vscode at all
