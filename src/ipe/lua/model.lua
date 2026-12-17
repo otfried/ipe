@@ -171,29 +171,6 @@ end
 
 ------------------------------------------------------------------------------------------
 
-function MODEL:preloadFile(fname)
-  if config.platform == "electron" then
-    self.ui.js("preloadFile", fname, os.tmpname(), coroutine.running())
-    coroutine.yield()
-  end
-end
-
-function MODEL:persistFile(fname)
-  if config.platform == "electron" then
-    self.ui.js("persistFile", fname, coroutine.running())
-    return coroutine.yield()
-  else
-    return true
-  end
-end
-
-function MODEL:preloadFileExists()
-  if config.platform == "electron" then
-    self.ui.js("preloadFileExists", coroutine.running())
-    coroutine.yield()
-  end
-end
-
 function MODEL:clipboard(allowBitmap)
   if config.toolkit == "htmljs" or config.toolkit == "gtk" then
     self.ui:getClipboardAsync(allowBitmap, coroutine.running())
@@ -704,7 +681,6 @@ function MODEL:newDocument()
 end
 
 function MODEL:loadDocument(fname)
-  self:preloadFile(fname)
   local err = self:tryLoadDocument(fname)
   if err == "The document was created by a newer version of Ipe" then
     if messageBox(self.ui:win(), "question", err,
@@ -791,7 +767,7 @@ function MODEL:saveDocument(fname)
   props.creator = config.version
   self.doc:setProperties(props)
 
-  if not self.doc:save(fname, fm, {}, self:imageFolder()) or not self:persistFile(fname) then
+  if not self.doc:save(fname, fm, {}, self:imageFolder()) then
     self:warning("File not saved!", "Error saving the document")
     return
   end
@@ -825,10 +801,6 @@ function MODEL:auto_export(fname)
 	self.ui:renderPage(self.doc, 1, 1,
 			   format, ename, prefs.auto_export_resolution / 72.0,
 			   true, false) -- transparent, nocrop
-      end
-      if not self:persistFile(ename) then
-	self:warning("Auto-exporting failed",
-		     "I could not persist the exported file '" .. ename .. "'.")
       end
     end
   end

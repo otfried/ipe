@@ -21,6 +21,9 @@ Ipe 7.3.2 (2026-12-09)
 
  * Fix file dialog sometimes not working in Windows (bug #635).
 
+ * Build an appimage again (we stopped in 2020, now with containers
+   it's easier).
+
 ----------------------------------------------------------------------
 
 Ipe 7.3.1 (2026-11-28)

@@ -107,7 +107,6 @@ locale_t ipeLocale;
 #endif
 
 #ifdef IPEWASM
-inline bool usePreloader() { return getenv("IPEPRELOADER") != nullptr; }
 inline bool useJSLatex() { return getenv("IPEJSLATEX") != nullptr; }
 #endif
 
@@ -167,6 +166,32 @@ static void readIpeConf(fs::path fname) {
 #endif
 }
 
+#if defined(__linux__) && !defined(IPEBUNDLE)
+// An installation may have been moved away from IPEPREFIX, for instance an
+// AppImage, which is mounted at a different place every time it is started.
+// If the executable is <root>/bin/<name> and the Lua code is found below <root>
+// in the same place as it is below IPEPREFIX, use <root> as the new prefix.
+static void relocateFolders() {
+    std::error_code ec;
+    fs::path exe = fs::read_symlink("/proc/self/exe", ec);
+    if (ec) return;
+    fs::path prefix{IPEPREFIX};
+    fs::path root = exe.parent_path().parent_path();
+    auto relocated = [&](IpeFolder f) {
+	fs::path rel = fs::path(folders[int(f)].s8()).lexically_relative(prefix);
+	if (rel.empty() || *rel.begin() == "..") return fs::path{};
+	return root / rel;
+    };
+    fs::path lua = relocated(FolderLua);
+    if (lua.empty() || !fs::is_directory(lua, ec)) return;
+    for (IpeFolder f : {FolderLua, FolderIcons, FolderIpelets, FolderStyles,
+			FolderScripts, FolderDoc}) {
+	fs::path p = relocated(f);
+	if (!p.empty()) folders[int(f)] = sp(p);
+    }
+}
+#endif
+
 static void setupFolders() {
     String home1{"/home/ipe"};
     getenv("HOME", L"HOME", home1);
@@ -181,6 +206,9 @@ static void setupFolders() {
     folders[FolderStyles] = IPESTYLEDIR;
     folders[FolderScripts] = IPESCRIPTDIR;
     folders[FolderDoc] = IPEDOCDIR;
+#ifdef __linux__
+    relocateFolders();
+#endif
 #else
 #ifdef WIN32
     wchar_t exename[OFS_MAXPATHNAME];
@@ -407,16 +435,7 @@ String Platform::latexPath() {
 //! Determine whether file exists.
 bool Platform::fileExists(String fname) {
     std::error_code error;
-
-#if defined(IPEWASM)
-    if (!usePreloader() || fname.hasPrefix("/tmp") || fname.hasPrefix("/opt/ipe"))
-	return fs::exists(fs::path(fname.s8()), error);
-    emscripten::val fileExistsCache =
-	emscripten::val::global("window")["ipeui"]["fileExistsCache"];
-    return !fileExistsCache[fname.z()].isUndefined();
-#else
     return fs::exists(fs::path(fname.s8()), error);
-#endif
 }
 
 //! Read entire file into string.
@@ -611,26 +630,6 @@ String::String(const wchar_t * wbuf) {
 }
 #endif
 
-#ifdef IPEWASM
-FILE * Platform::fopen(const char * fname, const char * mode) {
-    if (!usePreloader() || !strncmp(fname, "/tmp", 4) || !strncmp(fname, "/opt/ipe", 8))
-	return ::fopen(fname, mode);
-    emscripten::val preloadCache =
-	emscripten::val::global("window")["ipeui"]["preloadCache"];
-    emscripten::val s = preloadCache[fname];
-    if (!s.isUndefined()) {
-	std::string t = s.as<std::string>();
-	return ::fopen(t.c_str(), mode);
-    } else if (mode[0] == 'w') {
-	char tmpname[] = "/tmp/ipeXXXXXX";
-	int fd = ::mkstemp(tmpname);
-	if (fd < 0) return nullptr;
-	preloadCache.set(fname, tmpname);
-	return ::fdopen(fd, mode);
-    } else
-	return nullptr;
-}
-#else
 FILE * Platform::fopen(const char * fname, const char * mode) {
     fs::path path{reinterpret_cast<const char8_t *>(fname)};
 #ifdef _WIN32
@@ -640,7 +639,6 @@ FILE * Platform::fopen(const char * fname, const char * mode) {
     return std::fopen(path.c_str(), mode);
 #endif
 }
-#endif
 
 // package Latex source as a tarball to send to online Latex conversion
 String Platform::createTarball(String tex) {

@@ -46,17 +46,6 @@ function decodeBytes(data: string): Uint8Array {
 }
 
 class IpeVSCodeBridge {
-	// the following are for electron use only
-	onAction?: (callback: (action: string) => void) => void;
-	setMenuCheckmark?: (action: string, checked: boolean) => void;
-	menu?: (items: MainMenuItemOptions[]) => void;
-	popupMenu?: (items: PopupItemOptions[]) => Promise<ResumeResult>;
-	loadFile?: (fname: string) => Promise<Uint8Array>;
-	watchFolders?: () => Promise<string[]>;
-	saveFile?: (fname: string, data: Uint8Array) => Promise<void>;
-	messageBox?: (options: MessageBoxOptions) => Promise<ResumeResult>;
-	fileDialog?: (options: FileDialogOptions) => Promise<ResumeResult>;
-
 	private _pendingRunLatex: ((result: RunLatexResult) => void) | null = null;
 	private _pendingGetClipboard: ((data: string) => void) | null = null;
 	private _pendingFindAllStyleSheets: ((result: string[]) => void) | null =

@@ -1,0 +1,36 @@
+#!/bin/sh
+# AppRun of the Ipe AppImage.
+#
+# Without arguments, or with the arguments of Ipe, this starts the editor.
+# The command line programs can be started by naming them as first argument:
+#   ./Ipe-x.y.z-x86_64.AppImage ipetoipe -pdf figure.ipe
+# or by calling the AppImage through a symbolic link with the name of the
+# program (ln -s Ipe-x.y.z-x86_64.AppImage ipetoipe).
+
+APPDIR="$(dirname "$(readlink -f "$0")")"
+export APPDIR
+
+# hooks created by linuxdeploy plugins (Qt plugin paths etc.)
+for hook in "$APPDIR"/apprun-hooks/*.sh; do
+    [ -f "$hook" ] && . "$hook"
+done
+
+export PATH="$APPDIR/usr/bin:$PATH"
+
+is_tool() {
+    case "$1" in
+	ipetoipe | iperender | ipescript | ipeextract | ipe6upgrade | ipepresenter | ipecurl)
+	    return 0 ;;
+    esac
+    return 1
+}
+
+cmd=ipe
+if [ -n "$ARGV0" ] && is_tool "$(basename "$ARGV0")"; then
+    cmd="$(basename "$ARGV0")"
+elif is_tool "$1"; then
+    cmd="$1"
+    shift
+fi
+
+exec "$APPDIR/usr/bin/$cmd" "$@"

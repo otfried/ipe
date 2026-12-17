@@ -25,6 +25,7 @@ DOXDIR  = $(BUILDDIR)/doxygen
 
 ifndef IPEBUNDLE
 # hardcoded folders for a classic Linux installation
+CPPFLAGS += -DIPEPREFIX=\"$(IPEPREFIX)\"
 CPPFLAGS += -DIPELETDIR=\"$(IPELETDIR)\"
 CPPFLAGS += -DIPELUADIR=\"$(IPELUADIR)\"
 CPPFLAGS += -DIPEICONDIR=\"$(IPEICONDIR)\"

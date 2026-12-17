@@ -718,11 +718,7 @@ function MODEL:action_run_latex()
 end
 
 function MODEL:action_close()
-  if config.platform == "electron" then
-    self:closeEvent()
-  else
-    self.ui:close()
-  end
+  self.ui:close()
 end
 
 function MODEL:action_auto_latex()
@@ -900,10 +896,6 @@ function MODEL:export(format)
        		       format, s, self.ui:zoom(),
 		       true, -- transparent
 		       not self.doc:sheets():find("layout").crop)
-    if not self:persistFile(s) then
-      self:warning("Export failed",
-		   "I could not persist the exported file '" .. s .. "'.")
-    end
   end
 end
 
@@ -2883,7 +2875,6 @@ function MODEL:action_update_style_sheets()
   if dir == "" then dir = "." end
   local sheets = self.doc:sheets():clone()
   local qlog = ""
-  self:preloadFileExists()
   for index=1,sheets:count() do
     local sheet = sheets:sheet(index)
     local name = sheet:name()
@@ -2896,7 +2887,6 @@ function MODEL:action_update_style_sheets()
       local s, s1 = self:findStyle(name, dir)
       if s then
 	qlog = qlog .. "     updating from '" .. s .."'\n"
-	self:preloadFile(s)
 	local nsheet = ipe.Sheet(s1)
 	if not nsheet then
 	  qlog = qlog .. "    ! failed to load '" .. s .. "'!\n"
@@ -3065,9 +3055,6 @@ local function sheets_save(d, dd)
     f:write('<!DOCTYPE ipestyle SYSTEM "ipe.dtd">\n')
     f:write(data)
     f:close()
-    if not dd.model:persistFile(s) then
-      dd.model:warning("Cannot persist stylesheet")
-    end
     dd.model.ui:explain("Stylesheet saved to " .. s)
   end
 end

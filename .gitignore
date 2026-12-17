@@ -30,3 +30,5 @@ out/
 /src/**/*.images
 
 !/src/ipejs/demo.ipe
+appimage/out/
+latex-service/fonts/
