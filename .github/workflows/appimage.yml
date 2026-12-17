@@ -1,0 +1,19 @@
+name: Build Ipe AppImage
+on:
+  workflow_dispatch:
+jobs:
+  Build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@v4
+      # An old distribution makes the AppImage run on as many systems as possible
+      - name: Build AppImage in Ubuntu 22.04
+        run: |
+          docker run --rm -v "$GITHUB_WORKSPACE":/ipe ubuntu:22.04 bash /ipe/appimage/build.sh
+      - name: Upload result
+        uses: actions/upload-artifact@v4
+        with:
+          path: appimage/out/*.AppImage
+          retention-days: 5
+      - run: 'echo "Status ${{ job.status }}"'

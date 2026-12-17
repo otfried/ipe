@@ -167,6 +167,32 @@ static void readIpeConf(fs::path fname) {
 #endif
 }
 
+#if defined(__linux__) && !defined(IPEBUNDLE)
+// An installation may have been moved away from IPEPREFIX, for instance an
+// AppImage, which is mounted at a different place every time it is started.
+// If the executable is <root>/bin/<name> and the Lua code is found below <root>
+// in the same place as it is below IPEPREFIX, use <root> as the new prefix.
+static void relocateFolders() {
+    std::error_code ec;
+    fs::path exe = fs::read_symlink("/proc/self/exe", ec);
+    if (ec) return;
+    fs::path prefix{IPEPREFIX};
+    fs::path root = exe.parent_path().parent_path();
+    auto relocated = [&](IpeFolder f) {
+	fs::path rel = fs::path(folders[int(f)].s8()).lexically_relative(prefix);
+	if (rel.empty() || *rel.begin() == "..") return fs::path{};
+	return root / rel;
+    };
+    fs::path lua = relocated(FolderLua);
+    if (lua.empty() || !fs::is_directory(lua, ec)) return;
+    for (IpeFolder f : {FolderLua, FolderIcons, FolderIpelets, FolderStyles,
+			FolderScripts, FolderDoc}) {
+	fs::path p = relocated(f);
+	if (!p.empty()) folders[int(f)] = sp(p);
+    }
+}
+#endif
+
 static void setupFolders() {
     String home1{"/home/ipe"};
     getenv("HOME", L"HOME", home1);
@@ -181,6 +207,9 @@ static void setupFolders() {
     folders[FolderStyles] = IPESTYLEDIR;
     folders[FolderScripts] = IPESCRIPTDIR;
     folders[FolderDoc] = IPEDOCDIR;
+#ifdef __linux__
+    relocateFolders();
+#endif
 #else
 #ifdef WIN32
     wchar_t exename[OFS_MAXPATHNAME];
