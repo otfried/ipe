@@ -256,6 +256,18 @@ Keyboard shortcuts can be assigned in :file:`customization.lua` using the
 name of the ipelet's file (without the extension) and the number of the
 method, for instance :code:`shortcuts.ipelet_1_circle = "Ctrl+Alt+C"`.
 
+An ipelet can also obtain an image from a local program.  The desktop
+example :download:`ipelet-generator.lua <examples/ipelet-generator.lua>`
+uses :code:`model:readImage` and :code:`model:creation` so inserting the
+image is undoable.  Save it as :file:`generator.lua` in your ipelet folder.
+Set :code:`IPE_IMAGE_GENERATOR` to the absolute path of a trusted Python 3
+script before starting Ipe.  Choose *Ipelets → Generate image*.
+
+Ipe waits for the script to finish.  It should print the absolute path of
+one PNG or JPEG next to the script, print nothing on cancellation, or
+exit with a nonzero status on failure.  No document data is passed.
+Only use scripts you trust: they run with your user account's permissions.
+
 The ipelet's environment
 """"""""""""""""""""""""
 
