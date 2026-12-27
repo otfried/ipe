@@ -36,6 +36,40 @@ using namespace ipe;
 
 //------------------------------------------------------------------------
 
+/*
+ PDF parsing code
+
+ The first versions of Ipe 6 used xpdflib, a library based on Xpdf
+ 2.01, an open source viewer for PDF files by Derek Noonburg, to parse
+ PDF.  In June 2004, Ipe's PDF parser was written to remove the
+ dependence: it reuses Xpdf's tokenization and strategies for
+ representing PDF objects in memory.  There is probably little shared
+ code left now, over 20 years later, but Xpdf design decisions live on
+ here - and Ipe 6 and 7 would never have happened without Xpdf (or
+ pdftex, which is based on Xpdf's codebase as well).
+ 
+ The relevant copyright notices from Xpdf 2.01 follow:
+
+ The Xpdf software and documentation are
+ copyright 1996-2004 Glyph & Cog, LLC.
+
+ Email: derekn@@foolabs.com
+ WWW: http://www.foolabs.com/xpdf/
+
+ The PDF data structures, operators, and specification are
+ copyright 1985-2003 Adobe Systems Inc.
+
+ Xpdf is licensed under the GNU General Public License (GPL), version
+ 2.  In my opinion, the GPL is a convoluted, confusing, ambiguous
+ mess.  But it's also pervasive, and I'm sick of arguing.  And even if
+ it is confusing, the basic idea is good.
+
+ If you're interested in commercial licensing, please see the Glyph &
+ Cog web site:
+
+    http://www.glyphandcog.com/
+*/
+
 // A '1' in this array means the character is white space.
 // A '1' or '2' means the character ends a name or command.
 // '2' == () {} [] <> / %
