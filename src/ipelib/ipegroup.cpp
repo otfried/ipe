@@ -239,7 +239,7 @@ void DecorationPainter::doDrawPath(TPathMode mode) { iPainter.drawPath(mode); }
 void Group::draw(Painter & painter) const {
     if (!iDecoration.isNormal()) {
 	painter.pushMatrix();
-	auto m = painter.matrix();
+	auto m = painter.matrix().linear();
 	painter.untransform(ETransformationsTranslations);
 	Rect r;
 	addToBBox(r, m, false);
